@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USDJPY | Options, events and JGBs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#152f39;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1230px;margin:auto;padding:24px}header,.row,.buttons,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #cdd5cd;padding-bottom:16px}.tag,small{font:700 11px/1.5 ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:#276451}h1,h2,p{margin:0}h1{font:normal clamp(31px,4.7vw,51px)/1.18 Georgia,serif;letter-spacing:-1.4px}h2{font-size:18px}p{color:#4e6265}.buttons{justify-content:flex-start;margin:18px 0 10px}button{background:white;color:#163941;border:1px solid #bccfc8;padding:10px 14px;border-radius:9px;cursor:pointer;font:600 14px system-ui}button:hover{border-color:#08735d}button[aria-pressed=true],#pin{background:#115e52;color:white;border-color:#115e52}button:focus-visible,input:focus-visible{outline:3px solid #dd9534;outline-offset:2px}
+#lesson{padding:14px 18px;background:#e0eae0;border-left:4px solid #277466;border-radius:4px;color:#234c42;margin-bottom:16px}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px}article,aside,details{background:white;border:1px solid #dde2db;border-radius:15px;padding:18px;min-width:0}label{display:block;font-size:14px}output{font-weight:650;color:#086354}input{width:100%;accent-color:#167c66;margin:10px 0 9px}.sl{margin:8px 0}aside .buttons{margin:9px 0 13px}aside .buttons button{flex:1;padding:8px}aside p,footer,details{font-size:13px}aside p{border-top:1px solid #d9e4df;padding-top:12px}.dark{background:#102e37;color:#f8fffc;border:0;padding:20px}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.dark small{color:#a2cfc6;letter-spacing:.7px}.dark strong{display:block;font-size:clamp(20px,2.2vw,29px);font-weight:600}.dark p{color:#c2d4d5;font-size:13px;margin-top:12px}.plot{margin-top:14px}.legend{justify-content:flex-start;color:#385358;font-size:13px;margin:6px 0 2px;gap:18px}.key:before{content:'';display:inline-block;width:20px;border-top:3px solid #128671;vertical-align:middle;margin-right:6px}.expiry:before{border-top:3px dashed #bd6726}svg{display:block;width:100%;height:auto;font-family:system-ui}.plot p{font-size:14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cards div{background:#f3f6f3;border-radius:9px;padding:13px}.cards b{font-size:22px;display:block;font-weight:620;margin:5px 0}.cards p{font-size:14px}.cards em{font-style:normal;font-weight:600;color:#196b5f}.section{margin:16px 0}.section h2{margin-bottom:11px}details{margin:10px 0}summary{font-size:15px;cursor:pointer;font-weight:650}details p{margin-top:10px;max-width:940px}footer{color:#4b6165;margin:14px 0}a{color:#146454}
+@media(max-width:870px){main{padding:14px}.layout{grid-template-columns:1fr}#controls{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.cards{grid-template-columns:1fr 1fr}.dark strong{font-size:21px}}@media(max-width:560px){main{padding:10px}.numbers,.cards{grid-template-columns:1fr 1fr}.numbers div:last-child{grid-column:1/-1}article,aside,.dark{padding:13px}.cards{gap:8px}.cards b{font-size:18px}label,.cards p{font-size:13px}.sl .row{gap:1px}.plot{padding:9px}button{font-size:13px;padding:8px}#controls{gap:0 12px}}
+
+body{background:#f4f5f0}main{max-width:1240px}header{padding:10px 0 21px}header p{font-size:12px}h1{font-size:clamp(31px,4.3vw,54px)}nav{display:flex;gap:6px;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid #d1dbd5}nav button{border:1px solid transparent;background:transparent;border-radius:50px;padding:9px 15px}nav button:hover{background:#ddeae3;color:#174a41}nav button[aria-pressed=true]{background:#102e37;color:#fff}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:21px 0 13px}.intro h2{font:normal clamp(24px,3.2vw,36px)/1.23 Georgia,serif;letter-spacing:-.7px}.intro p{max-width:540px;font-size:14px}.page[hidden], [hidden]{display:none!important}
+input[type=number],select,input[type=text]{width:100%;font:600 15px system-ui;font-variant-numeric:tabular-nums;padding:7px 8px;color:#125849;border:1px solid #bfcec7;border-radius:7px;background:#f8fbf8;margin:5px 0}input[type=number]:invalid{outline:2px solid #ad522f}.sl input[type=number]{width:104px;text-align:right;margin:0;font-size:14px;padding:4px 5px}.sl .row{font-weight:550}input[type=range]{margin:7px 0 2px}.sl{margin:4px 0 7px}#lesson{margin-top:10px}.buttons{margin-top:11px}
+.block{margin:13px 0}.block p+p,article p+p{margin-top:10px}.block p,details p{font-size:15px;line-height:1.65}.block h2, .block h3{margin:0 0 10px}.grid2,.fields,.field3{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.fields{gap:8px 12px}.field3{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fields label,.field3 label{font-size:13px;color:#405f62;font-weight:550}.notice,.note{padding:13px 15px;background:#e3eee6;border-radius:8px;margin:11px 0;color:#235b4f;font-size:14px}.note{background:#faf1dc;color:#86521f}.cards{gap:10px}.cards b{font-size:21px}.cards small{font-size:11px;letter-spacing:.8px}.cards p{font-size:14px}
+.mini{font-size:13px!important;line-height:1.48!important}.rail{display:flex;align-items:center;gap:12px}.rail input{margin:0;flex:1}.rail button{padding:8px}.rail output{min-width:82px}.tbl{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;margin:10px 0;font-size:14px;text-align:right}th,td{padding:8px 10px;border-bottom:1px solid #dbe2dd}th{background:#eef3ef;font-size:12px}th:first-child,td:first-child{text-align:left}td{font-variant-numeric:tabular-nums}.fig{margin:10px 0;background:#fcfdfa;border-radius:10px;padding:6px}.fig text{font-family:system-ui;font-size:14px;fill:#415e60}.fig .strong{font-weight:700;fill:#15594d}
+.pill{display:inline-block;padding:5px 10px;margin:2px 3px 2px 0;background:#e3eee6;border-radius:6px;font-size:13px;color:#1a5144}details summary{font-size:16px}summary:hover{color:#137b68}details li{margin:9px 0;font-size:14px;color:#405556}h3{font-size:17px}.labcta{background:#115e52;color:white}input[type=checkbox]{width:auto;margin:4px 5px 4px 0}.qa{margin-top:16px;border-top:1px solid #ddd;padding-top:12px}.qa div{margin-top:6px}.qa button{margin:4px 4px 0 0;font-size:13px}.quizresult{font-weight:600;color:#835427}.txt{color:#0f6457;font-weight:700}.fit{width:100%}.top{margin-top:13px}
+@media(max-width:860px){.intro{align-items:flex-start;flex-direction:column}.intro p{max-width:none}.grid2{grid-template-columns:1fr}.intro h2{font-size:29px}nav button{font-size:13px;padding:7px 12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.field3{grid-template-columns:1fr 1fr}.sl input[type=number]{width:100px}.sl .row{display:block}.sl span{display:block}.rail{gap:4px}.rail output{min-width:62px;font-size:12px}.fig{padding:0}.cards b{font-size:18px}.cards small{letter-spacing:0}.cards div{padding:10px}header{gap:5px}.sl input{font-size:16px!important}nav{gap:3px}nav button{padding:6px 8px}.block p,details p{font-size:14px}.buttons button{flex-grow:1}.row{gap:6px}.fig text{font-size:16px}}
+.fields[data-error]:after,.field3[data-error]:after,#bondFields[data-error]:after{content:"Check highlighted input. Last valid result shown.";color:#ac4125;grid-column:1/-1;font-size:13px}
+
+.dates{padding:10px 11px;margin:9px 0;background:#edf4f0;border-radius:12px}.dates label{display:block;font-size:12px;font-weight:650;color:#365861}.dates input{min-width:0;width:100%;padding:6px;margin:2px 0 7px;font:14px system-ui;border:1px solid #c6d4cd;background:white;color:#153f40;border-radius:6px}.dates output{font-size:13px;display:block}.dates.bad output{color:#9d3e2e}.dates.bad{background:#fff0df}.wideDates .dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:center;gap:8px}
+input.pipstep::-webkit-outer-spin-button,input.pipstep::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}input.pipstep{appearance:textfield;-moz-appearance:textfield!important;min-width:0;padding:5px!important;margin:0!important;text-align:center!important;width:100%!important}.pipper{display:inline-grid!important;grid-template-columns:27px minmax(50px,1fr) 27px;width:100%;margin:4px 0;gap:3px}.pipper button{padding:1px 4px;border-radius:6px;font:600 17px system-ui;line-height:1.5;touch-action:manipulation}.sl .pipper{width:155px}.piplab{grid-column:1/-1}.sl .row{gap:3px}
+#controls .sl{margin:9px 0}.calc{background:#f1f6f3;border-radius:10px;padding:13px;margin:9px 0}.calc code,code{font:500 14px/1.7 ui-monospace,monospace;color:#114a44;white-space:normal;overflow-wrap:anywhere}.calc p{margin-top:7px;font-size:14px}.value{font-weight:650;color:#115e52}.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:11px}.gloss div{background:#f4f7f4;border-radius:10px;padding:14px}.gloss b{display:block;margin-bottom:4px}.gloss p{font-size:14px}.wide{grid-column:1/-1}
+nav{gap:2px}nav button{padding:9px 12px;font-size:14px}.info{font-size:13px;color:#526660}.choice{max-width:330px}.mono{font:600 13px ui-monospace,monospace}.strategy .layout{grid-template-columns:310px minmax(0,1fr)}.spots{margin:10px 0;padding:12px;background:#ecf6f2;border-radius:9px}.warn{font-size:13px;color:#974a23}.toplinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toplinks button{font-size:13px}
+@media(max-width:870px){.strategy .layout{grid-template-columns:1fr}.sl .pipper{max-width:100%}.sl label{display:block}.sl span{display:block}.pipper button{min-height:31px}.dates input{font-size:14px}.dates{grid-column:1/-1}.sl{min-width:0}#controls{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){nav button{padding:6px 7px;font-size:12px}.strategy .layout{grid-template-columns:100%}.pipper button{padding:0}.sl .pipper{width:100%}.sl .pipper button{min-width:0}#controls{gap:4px}.dates input{max-width:100%}.gloss{grid-template-columns:1fr}.cards small{overflow-wrap:anywhere}}
+</style></head><body>
+<main><header><div><div class="tag">USDJPY &nbsp; / &nbsp; Field notes &nbsp; 03</div><h1>Options, events &amp; rates</h1></div><div><small>HK desk &nbsp; • &nbsp; offline workshop</small><p>Illustrative scenarios only • no live prices</p></div></header>
+<nav id="menu" aria-label="Lessons"></nav>
+<section class="page" id="page0">
+<div class="intro"><div><small>01 &nbsp; / &nbsp; Price a vanilla</small><h2>What moved my option?</h2></div><p>Type exact inputs or use the sliders. Pin a starting mark, change a single variable, then explain the difference in yen.</p></div>
+<div class="buttons" id="lessons"><button data-n="0">01 &nbsp; First call</button><button data-n="1">02 &nbsp; IV crush</button><button data-n="2">03 &nbsp; Expiry week</button><button data-n="3">04 &nbsp; Hedge a long</button></div>
+<p id="lesson"></p>
+<div class="layout"><aside><div class="row"><h2>Long vanilla</h2><button id="reset">Reset</button></div>
+<div class="buttons"><button id="call">USD call</button><button id="put">USD put</button></div>
+<div id="vanDates"></div><div id="controls"></div>
+<p class="mini">± changes by 1 pip (0.010). Type any three-decimal level. Changing expiry or strike pins a new contract. Move valuation forward to see decay.</p><p id="rights"></p></aside>
+<section>
+<article class="dark"><div class="numbers" aria-live="polite"><div><small>Premium · pips</small><strong id="price"></strong></div><div><small>Change · pips</small><strong id="diff"></strong></div><div><small>Option P&amp;L · JPY</small><strong id="pnl"></strong></div></div>
+<p id="base"></p><p id="value"></p></article>
+<article class="plot"><div class="row"><h2 id="ct">Option P&amp;L in pips</h2><button id="pin">Pin current inputs</button></div>
+<div class="legend"><span class="key" id="key1">Value today less cost</span><span class="key expiry" id="key2">At expiry less cost</span></div>
+<svg id="graph" viewBox="0 0 720 286" role="img" aria-label="Option profit or loss by USDJPY spot"></svg>
+<p id="insight"></p></article>
+<article class="block"><div class="row"><h2>Hedge the option</h2><select class="choice" id="vMode" aria-label="Vanilla hedge"><option value="none">No hedge</option><option value="spot">Spot hedge</option><option value="fwd">Forward to expiry</option></select></div>
+<div class="rail"><label for="vFrac">Initial delta offset</label><input type="range" min="0" max="100" value="100" id="vFrac"><output id="vEcho"></output></div><div id="vCash" class="notice"></div>
+<p class="mini">Hedge set at the pinned inputs and held fixed. Forward marks use the remaining time and the JPY discount factor. Spot financing is omitted. Click Pin current inputs to start over.</p>
+<div class="buttons"><button onclick="go(6)">Compare strategies</button><button onclick="go(7)">Explain my numbers</button></div></article></section></div>
+<article class="section"><div class="row"><h2>One small move at a time</h2><small>Local sensitivities · option only</small></div><div class="cards" id="greeks"></div></article>
+<details open><summary>Where did the P&amp;L come from?</summary><p id="walk"></p><p>These are exact repricings in a fixed order. Interaction effects depend on the order. The Greeks above apply at the current slider settings. They approximate the next small change.</p></details>
+<details><summary>Read a Bloomberg surface alongside spot</summary>
+<p><b>Start with the date.</b> Which scheduled event first enters 1W but is outside the shorter expiry? Compare the two option expiries at the same observation time. A one-week quote can change when an event rolls into the window, even if spot barely moves.</p>
+<p><b>Check the wings.</b> Suppose the 25-delta USD call is 7 vol and the USD put is 9. Call minus put gives a −2 vol risk reversal. If the call drops to 6 and the put stays at 9, RR moves to −3 even though put IV did not rise. Save both wings when you can. Verify sign, ATM, delta and premium conventions first.</p>
+<p><b>Try the comparison.</b> Select First call, pin at 8% and move to 9%. The premium change illustrates vega at a fixed strike. A 25-delta surface point can change strike when spot or IV moves. A fixed-strike revaluation needs the IV at that same strike.</p>
+<p><b>Keep flow claims separate.</b> A surface shows relative prices. It cannot tell you who traded, whether dealers are long gamma or whether the move will reverse.</p></details>
+<details><summary>Model, units and limitations</summary>
+<p>European USD options with JPY premium. The Garman–Kohlhagen model uses forward F = S × exp[(rJPY − rUSD) × T], 365 calendar days per year, continuous flat rates, one flat volatility and premium in yen per USD. Examples are hypothetical. One pip is ¥0.01 per USD. Cash changes use the current notional throughout.</p>
+<p>Spot delta is unadjusted for premium. The implied forward is a model value. The expiry break-even and P&amp;L subtract the original premium without financing, carry on spot, transaction costs, settlement lags or slippage. The hedge uses matching amounts of long USD spot and a purchased USD put. Rate sliders change option marks only. No trading or market feed.</p>
+<p>Read more at <a href="https://www.optionseducation.org/advancedconcepts/understanding-options-greeks">OIC on Greeks</a> and <a href="https://www.cmegroup.com/education/articles-and-reports/fxo-vol-converter-user-guide">CME on FX volatility conventions</a>.</p></details>
+</section><section class="page" id="page1" hidden>
+<div class="intro"><div><small>02 &nbsp; / &nbsp; The surface</small><h2>Which side got expensive?</h2></div><p>Read one expiry across strikes. ATM measures the centre, RR compares sides and BF measures how expensive the wings are together. All quotes are annualised vol points.</p></div>
+<div class="layout"><aside><h2>Build a smile</h2><div class="buttons" id="smPreset"></div><div class="fields" id="smFields"></div><div class="notice" id="smHint"></div><p>Use smile BF here. Check your source for broker strangle, premium adjustment, put/call sign, delta basis, expiry cut and settlement.</p></aside>
+<div><article class="block" style="margin-top:0"><h2>Implied volatility by strike</h2><div id="smChart"></div><div class="tbl" id="smTable"></div><p class="mini">Illustrative points connected for reading only. Unadjusted forward delta, delta-neutral ATM, 365 days. A real USDJPY surface may use different conventions.</p></article>
+<article><h2>Why 25 delta instead of 50?</h2><div class="rail"><span>10Δ</span><input aria-label="Absolute forward delta" type="range" min="10" max="50" value="25" id="wing"><span>50Δ</span><output id="wingOut"></output></div><p id="wingMsg"></p><p class="mini">This comparison uses one flat ATM volatility to isolate the effect of delta. The smile above uses separate wing vols.</p></article></div></div>
+<article class="block"><h2>Two ways to get exactly the same RR</h2><div class="tbl"><table><tr><th>1M quote</th><th>ATM</th><th>25P</th><th>25C</th><th>RR</th><th>Smile BF</th></tr><tr><td>Before</td><td>8.00</td><td>9.00</td><td>7.50</td><td>−1.50</td><td>0.25</td></tr><tr><td>Puts richer</td><td>8.00</td><td>10.00</td><td>7.50</td><td>−2.50</td><td>0.75</td></tr><tr><td>Calls cheaper</td><td>8.00</td><td>9.00</td><td>6.50</td><td>−2.50</td><td>−0.25</td></tr></table></div><p>The same one-point fall in RR can come from either side. Check actual wings first. Choose <b>Put bid</b> and <b>Call offered</b> above. BF tells these examples apart because ATM stays fixed. In live markets ATM moves too.</p></article>
+<details open><summary>Delta is a moving address on the surface</summary><p>A USD call is the right to buy USD and sell JPY. The opposite USD put gains intrinsic value below its strike. A +0.25 spot delta on USD 2m has roughly +USD 500k local spot exposure. A 25-delta put normally means −0.25. Delta changes with spot, time, rates and IV. It is a hedge ratio. Even in a simple model the forward call delta uses N(d₁), while the domestic risk-neutral finish probability uses N(d₂).</p><p>Under the unadjusted forward convention the absolute 50Δ call and put coincide at one strike on a consistent smile. Put–call parity links their prices and the same-strike IV difference vanishes. At 25Δ you compare two distinct out-of-the-money regions. It is a practical quoting convention. 10Δ looks further into the tails, where spreads and interpolation can matter more. Always inspect the actual strikes.</p><p>Spot delta includes the foreign discount factor. Premium-adjusted delta also reflects how the premium is paid. ATM spot, ATM forward and delta-neutral ATM need not coincide. Never assume that a quoted 50Δ is exactly the current spot level.</p></details>
+<details><summary>RR, butterfly and the broker strangle trap</summary><p>For USD-call minus USD-put quotes, RR = C − P. A negative RR makes USD downside richer in IV. The simple smile butterfly is (C + P) / 2 − ATM. Therefore C = ATM + BF + RR/2 and P = ATM + BF − RR/2. Raising BF by 0.50 with RR and ATM fixed lifts both wings by 0.50.</p><p>A broker or market strangle may quote a single uplift over ATM that reproduces a two-option premium. It can use strikes set by that common vol. Repricing with an asymmetric smile requires the actual conventions and a premium match. The algebra above cannot generally recover the wings from a market BF. Ask the bank for outright 25Δ wing vols when in doubt.</p><p>A volatility BF quote also differs from a three-strike payoff butterfly. Buying both wings and selling the centre in matched vegas is a relative value trade with residual gamma, skew and rehedging risk. A high BF alone says nothing conclusive about physical crash probabilities.</p></details>
+<details><summary>Which product answers which question?</summary><ul>
+<li><b>Vanilla.</b> One right at one strike. Check the premium in JPY, forward, expiry cut, delta and break-even. A USD put can limit the expiry downside of matching long USD spot.</li>
+<li><b>Call or put spread.</b> Buy one strike and sell a further strike at the same expiry. This lowers premium and caps the favourable payoff. Check the maximum payout minus net premium.</li>
+<li><b>Straddle.</b> Call and put at one strike. At expiry it pays the absolute spot–strike distance. Long gamma and vega can be offset by time decay and IV crush. A delta-hedged result also depends on the path and hedging costs.</li>
+<li><b>Strangle.</b> A lower-strike put plus higher-strike call. At expiry both can finish worthless across the middle. Quoted in vol or premium, depending on context.</li>
+<li><b>Risk reversal trade.</b> Long one wing and short the other. Different from simply reading the RR quote. A zero-net-premium collar on matching spot can surrender upside. An uncovered short option introduces substantial tail exposure.</li>
+<li><b>Calendar.</b> Compare two expiries with different event coverage. Long deferred versus short front can still have severe front-end gamma risk. Match strike or delta intentionally and compare vegas.</li>
+<li><b>Barrier or digital.</b> The contract can depend on a touch or a final fixing. Verify observation window, trigger source and payout. Public strikes and open interest do not reveal dealer inventory, hedge direction or a guaranteed pin.</li>
+</ul></details>
+<details><summary>Spot, forwards, expiry and delivery</summary><p>A USDJPY forward is the rate agreed today for a later exchange. With flat continuously compounded rates, F = S × exp[(JPY rate − USD rate) × years]. Higher USD than JPY rates place the model forward below spot. That discount is a funding relationship, not a forecast of where spot will be. Change only USD rates on the Greeks page and watch the forward move.</p><p>Expiry determines when exercise is decided. Delivery determines when currencies exchange. Actual forward points reflect market curves, basis, holidays and settlement conventions. Use the forward matching the option delivery. Write down the Tokyo or New York cut and timezone. An overnight option that expires before payrolls cannot capture that payroll print.</p><p>Compare premiums in the same currency. A premium of 40 pips means 0.40 yen per USD, so USD 2m costs ¥800,000 before costs. A vol quote of 8 means 8% annualised, never 8% of notional paid upfront.</p></details>
+<details><summary>Read the surface vertically, then diagonally</summary><p>Compare overnight, 1W, 1M and 3M ATM at one cut. First identify which exact expiries include the event. Overnight can span a weekend or expire before the announcement. Next compare 1W RR with 1M RR and 25Δ with 10Δ. Concentrated front skew can reflect demand around a date. Long-dated skew can reflect persistent hedging. Neither identifies the buyer.</p><p>At fixed delta you follow a moving strike. At fixed strike you follow a particular contract as spot moves. A fixed-delta IV change can look very different from the mark change on a position. For event P&amp;L, save a fixed strike and exact expiry too. Forwards also move with rates. In a full model vanna measures delta sensitivity to vol and volga measures vega sensitivity to vol.</p></details><div id="q1"></div></section>
+
+<section class="page" id="page2" hidden>
+<div class="intro"><div><small>03 &nbsp; / &nbsp; Event pricing</small><h2>Was the move big enough?</h2></div><p>A spot trader asks if the move will hold. An option buyer also has to cover the premium and any loss of time value. Compare the two below.</p></div>
+<div class="layout"><aside><h2>One fixed contract</h2><div class="buttons" id="crPreset"></div><label>Long position<select id="product"><option value="0">Straddle</option><option value="1">USD call</option><option value="-1">USD put</option></select></label><div class="fields" id="crFields"></div><p>Fixed strike, same expiry, unchanged rates. Use that strike’s IV, which can differ from ATM after spot moves. Times in Hong Kong. IV in points and spot changes in pips.</p></aside>
+<div><article class="dark"><div id="crNums" class="numbers"></div><p id="crText"></p></article>
+<article class="block"><div class="row"><h2>P&amp;L after the release</h2><small>pips per USD</small></div><div class="legend"><span class="key">Repriced at post IV</span><span class="key expiry">Unchanged IV</span></div><div id="crChart"></div><p class="mini">The dot marks your new spot. Both curves use the same remaining hours and subtract the original premium. Dotted vertical line marks original spot.</p><div class="tbl" id="crTbl"></div><p id="crExplain"></p></article></div></div>
+<article class="block"><h2>How much variance is concentrated around the date?</h2><p>Compare two expiries observed at the same time, one before and one after the announcement. Total variance is annualised IV squared times years. Subtract the ordinary variance expected between expiries to estimate the residual.</p><div class="field3 top" id="varFields"></div><div id="varOut" class="notice"></div><p class="mini">Model assumption • independent ordinary returns and a single event jump. ATM variance is a proxy. Differences can also reflect other news, risk premia, smile changes and weekends. A fitted jump scale has no direction and is different from premium paid.</p></article>
+<details open><summary>Why is an option valuable on a quiet calendar?</summary><p>There can be intrinsic value already. Even with none, a buyer has an asymmetric right while ordinary trading, unscheduled headlines, gaps and changes in expected rates still move the exchange rate. A scheduled release adds a known time with an unknown outcome. Once that uncertainty clears, shorter IV can fall sharply. New uncertainty can keep it high or send it higher.</p><p>An ATM straddle’s premium in pips gives expiry break-evens around the strike before funding and costs. For a short-dated, near-forward option under a flat lognormal model the premium is approximately 0.80 × spot × IV × √T in yen. That differs from a one-standard-deviation move and from the day’s high–low. A 1W mark includes other days. It is a poor substitute for a release-specific price.</p></details>
+<details><summary>How to distinguish repricing from a bad quote</summary><p>For an observed IV drop compare the same expiry, side and strike at two timestamps. For a cleaner test, a post-event ask below the earlier bid is stronger evidence than two overlapping mids. Verify both are fresh and comparable. If spot has left the strike far behind, the option may have little vega and inferred IV becomes noisy. Compare an ATM series separately.</p><p>Opening a long option at the ask and liquidating at the bid changes the hurdle. A drop in annualised IV, time passing and a change in the smile are separate influences. The simulator changes spot, then time, then IV. The total is exact under the model. Attribution depends on order. Rate changes, funding and hedging are outside this scenario.</p></details><div id="q2"></div></section><section class="page" id="page3" hidden>
+<div class="intro"><div><small>04 &nbsp; / &nbsp; Six synthetic sessions</small><h2>Replay the tape</h2></div><p>Reveal synthetic 15-minute bars one by one. Lock your levels first. Fictional exercises only. No market history is embedded.</p></div>
+<div class="layout"><aside><label>Practice session<select id="session"></select></label><div id="evFields"></div>
+<label><input type="checkbox" id="showPrev" checked>Prior daily high and low</label>
+<label><input type="checkbox" id="showBand">Fixed daily IV band</label>
+<label><input type="checkbox" id="showSma">Prior daily SMA 50</label>
+<label><input type="checkbox" id="showFib">Daily swing retracements</label>
+<div id="fibInfo" class="mini"></div><div class="buttons"><button id="lock" class="labcta">Lock levels</button><button id="rewind">Reset replay</button></div>
+<p>Enter a confirmed daily swing from start to finish. Fib levels run back from the finish. Use anchors known before the event. Leave blank if the daily peak or low was still forming.</p></aside>
+<div><article><div class="row"><h2 id="evName"></h2><small>HKT &nbsp; / &nbsp; 15m</small></div><div class="fig" id="tape"></div><div class="rail"><button id="lastBar">− 15m</button><input type="range" aria-label="Bars shown" id="bars" min="4" value="4"><button id="nextBar">+ 15m</button><button id="endBar">End</button></div><div id="evRead" class="notice"></div><div id="evMarks"></div><p class="mini" id="evStamp"></p></article><article class="block"><h2>Read the close before guessing the flow</h2><p id="evNote"></p><p id="evIV" class="note"></p></article></div></div>
+<article class="block"><h2>One hypothesis to test on the next releases</h2><p><b>Does falling IV add information after we already know whether spot held a pre-marked level?</b> Log one important level and its source ahead of time. Count the first 15-minute close beyond that level from the other side. At +15 minutes compare the fixed-strike IV change with the pre-release quote. Record further signed pips to +60 minutes, and whether the level still held at that close. A later low or high must never select the starting level.</p><p>Compare spot-only outcomes with and without a clear IV drop. Keep overlapping quotes and missing IV separate. Record maximum further extension, adverse excursion, spread and slippage. Separate CPI, payrolls and the two BoJ stages. Keep failures, no-breaks and no-quotes in the log. With only a handful of events, inspect cases and sample sizes before fitting anything.</p></article>
+<details open><summary>CPI, payrolls and BoJ each have a different second question</summary><p><b>CPI.</b> Record headline and core month-on-month against consensus. Is US 2Y still repricing after the first spike? If the headline and core disagree, keep both in the log.</p><p><b>Payrolls.</b> Record payroll surprise, prior revisions, unemployment and hourly earnings. An initial direction can reverse as the rest of the report is absorbed. Watch the change in yields after the initial print.</p><p><b>BoJ.</b> Separate the decision, forecasts and governor’s press conference. Use the actual release timestamps. Did TONA OIS and 2Y JGBs reprice together? A long-end move alone can be supply or term premium. A second information release can keep near-expiry IV elevated.</p><p>When headline risk is high, mark official intervention separately from suspected activity. Record a source and publication time. A big candle cannot confirm who traded. Do not label an intervention level solely from the spot price.</p></details>
+<details><summary>Use a two-by-two event review</summary><p><b>Spot holds and IV drops.</b> Event uncertainty can clear while the market accepts a new exchange rate. Check whether the front-end yield move also holds. This is the case that challenges an automatic fade.</p><p><b>Spot fails and IV drops.</b> Check whether the level was actually reclaimed and the yield move unwound. The fall in IV alone cannot explain the reversal.</p><p><b>Spot holds and IV stays bid.</b> Look for new uncertainty or a second catalyst. A larger daily risk estimate can coexist with continuation.</p><p><b>Spot fails and IV stays bid.</b> Two-sided uncertainty and expensive exits can coexist. Check fresh quotes, tick size, spread and whether the next announcement is still inside expiry.</p><p>This classification describes the tape. To evaluate a trade, record the first executable bid or offer after a decision, and test continuation versus a spot-only rule on later releases. Keep the same observation clock and avoid counting multiple candles from one release as separate events.</p></details><details><summary>How to practise with support, resistance, SMA and Fib</summary><p>For a completed daily upswing from 154 to 162, a 38.2% pullback lies at 158.944, 50% at 158 and 61.8% at 157.056. A downswing reverses the direction. 50% is a common midpoint convention. The other two are Fibonacci ratios.</p><p>Start with a known support or resistance level. Record the distance to the nearest daily retracement and SMA in pips before the event. These are correlated descriptions of one price path. Treat a cluster as a location hypothesis and compare with similar unclustered levels. A wick through a level and a close back inside is a rejection candidate. A close through it followed by a retest on the new side is different. Time-stamp each observation.</p></details>
+<p class="mini">All replay bars, marks and levels are invented classroom scenarios in HKT. They do not describe a real release.</p>
+</section>
+
+<section class="page" id="page4" hidden>
+<div class="intro"><div><small>05 &nbsp; / &nbsp; JGB desk</small><h2>Which rate moved, and why?</h2></div><p>A Japanese government bond is a stream of yen cash flows. The same 10 bp yield change can mean very different price risk at two and thirty years.</p></div>
+<div class="layout"><aside><h2>Reprice a bond</h2><div class="buttons" id="bondMat"></div><div id="bondFields"></div><p>Hypothetical par redemption at 100. Coupon paid twice a year. Settlement on a coupon date, no accrued interest. Rates in percent, shocks in basis points.</p></aside>
+<div><article class="dark"><div id="bondNums" class="numbers"></div><p id="bondDesc"></p></article><article class="block"><h2>Yield up, price down</h2><div class="legend"><span class="key">Full repricing</span><span class="key expiry">Duration estimate</span></div><div id="bondFig"></div><div id="bondText"></div></article></div></div>
+<details open><summary>Where do the duration and DV01 numbers come from?</summary><div id="cashSteps"></div>
+<details><summary>Show each payment and present value</summary><div class="tbl" id="cashList"></div></details></details><article class="block"><h2>Build a rates scenario</h2><p>Enter yield changes in basis points. A move from 1.90% to 1.96% is +6 bp. Keep the start and end times identical across markets.</p><div id="curvePreset" class="buttons"></div><div class="field3" id="curveFields"></div><div class="cards top" id="curveOut"></div><div class="notice" id="curveMsg"></div></article>
+<details open><summary>From bond price to policy expectations</summary><p>Face value is repaid at maturity. The coupon is fixed when the bond is issued. Current yield is annual coupon divided by price. Yield to maturity discounts every coupon and principal payment to today’s price. As the market demands a higher yield, the price of existing fixed cash flows falls. A premium bond can still have a positive yield. Clean price excludes accrued interest, dirty price includes it.</p><p>Modified duration estimates the percentage price change for a yield move. DV01 translates one basis point into cash. Convexity describes curvature, which is why a large shock differs from the straight-line estimate. A long bond has positive price exposure and loses value on a yield rise. Carry includes interest earned less funding. Roll-down is the price effect of ageing along an unchanged curve. A yield is not a guaranteed holding-period return.</p><p>Here we discount each half-year at the same compounded yield. This is a teaching model. Cash JGB quotation, simple versus compound yield, day count, settlement and benchmark rolls must be reconciled with Bloomberg before matching dealer DV01.</p></details>
+<details><summary>Start at the front end, then read the curve</summary><p><b>TONA OIS.</b> A fixed rate is exchanged against compounded overnight yen rates. Meeting-dated forwards are useful for reading policy repricing. A 6-month par rate averages a path and includes premia. It cannot be divided by 25 bp to read a clean probability. Compare with USD SOFR OIS on equivalent horizons.</p><p><b>2Y and 5Y.</b> More exposed to changes in the expected policy path. <b>10Y.</b> Also captures longer-run growth, inflation, supply and term premium. <b>20Y to 40Y.</b> Watch issuance, auctions, insurer demand, liquidity and fiscal risk. These are possible drivers, not unique labels.</p><p>2s10s = 10Y yield minus 2Y. Steepening means this rises. A bear steepener usually has yields rising faster at the long end. In a bull steepener the front falls faster. A bear flattener can result from front-end tightening. A bull flattener can result when long yields fall faster. Look at both legs before naming the move.</p></details>
+<details><summary>How to read an auction and a futures screen</summary><p>Record maturity, auction size, time, weighted average and marginal accepted price or yield. On a price auction the price tail is average minus lowest accepted price. With yields compare highest accepted versus average yield, checking the method. A larger tail may suggest weaker marginal demand. Compare with previous auctions of the same tenor, the pre-auction concession and bid-to-cover. Definitions vary with the auction format.</p><p>For futures, falling price generally goes with rising yields. Track contract rolls, cheapest-to-deliver bond, conversion factor, basis and session gaps. The generic 10Y cash yield and the futures contract are different exposures. Do not add raw futures prices to a yield spread.</p></details>
+<details><summary>How to test whether rates lead spot</summary><p>Align observations on the same clock, verify quote freshness and compare changes rather than levels. Check whether Japan improves on a US-only baseline at future times and compare the reverse ordering too. Separate Tokyo trading from US hours.</p></details><div id="q4"></div></section>
+<section class="page" id="page5" hidden><div class="intro"><div><small>06 &nbsp; / &nbsp; Research notebook</small><h2>What to pull from Bloomberg</h2></div><p>Start with one backfill. Keep daily data and event observations separate. Download blank CSV forms here to collect future evidence.</p></div>
+<article class="block"><h2>01 &nbsp; Daily • one row per completed session</h2><p>Use one row per trading date and join input series by date. Preserve unmatched blanks. A fresh zero is a valid RR observation.</p><div class="tbl"><table><tr><th>Column</th><th>Series</th><th>Question</th></tr><tr><td>G / H</td><td>1W / 1M ATM</td><td>How much movement is priced?</td></tr><tr><td>I / J</td><td>1M / 1W 25Δ RR</td><td>Is skew concentrated in the front week?</td></tr><tr><td>K</td><td>1M 25Δ BF</td><td>Are wings rich relative to ATM?</td></tr><tr><td>L</td><td>3M ATM</td><td>Does the repricing extend past one month?</td></tr></table></div><p>Use the longest common window available. Use PX_LAST with the same source and valuation cut. Save ticker, timezone, currency orientation, ATM and delta definitions, BF type, RR sign, side and units on a metadata tab. Enter 8.25 for 8.25% vol. Export values only. Add the two outright 1M 25Δ wings and 1W BF in a separate file if convenient.</p><button id="csvDay" class="top">Daily quote template ↓</button></article>
+<article class="block"><h2>02 &nbsp; Events • one row per snapshot</h2><p>Keep one aligned 2-minute OHLC bar per row for the first half-hour. Keep +15 as its own measurement because a two-minute bar straddles minute 15. Capture T−30, T−5, T+5, T+15, T+60 and New York close where feasible. If time is tight prioritise −5, +15 and +60. Save a timestamp, spot bid/ask, fixed-strike near-expiry IV bid/ask, exact expiry and cut, ATM, RR, a same-strike straddle if available, US and JP 2Y and quote age. Keep blank if unavailable. Quote at one fixed strike across times. Keep the rolling ATM mark separate.</p><p>Use the shortest liquid expiry that survives the last observation. If it expires earlier, stop that series at expiry. If there are no historical option marks, collect future snapshots only where permitted. Record real-time release figures, initial consensus and revisions, plus the levels known in advance. Dates and clock times should include UTC offsets.</p><button class="top labcta" id="csvEvent">Event snapshot template ↓</button></article>
+<article class="block"><h2>03 &nbsp; V4 • synchronized intraday series</h2><p>Use yields in consistent units. Check each instrument and its update time before combining the series.</p><p><b>First batch.</b> USDJPY, US and Japan 2Y and 10Y yields in 5-minute bars for event windows, 15-minute otherwise. Pull the longest common window. Include raw timestamps, timezone, bar convention and quote age. Use the same quote source. When Tokyo cash is closed, mark it stale and analyse US 2Y separately.</p><p><b>Next.</b> JPY TONA and USD SOFR OIS at 3M, 6M and 1Y plus meeting-dated forwards, 5Y and 30Y JGBs, liquid 10Y JGB futures with contract and roll, then auction results. Keep daily extensions separate. Only expand when a test needs them.</p><button class="top" id="csvRates">Rates and spot template ↓</button></article>
+<details open><summary>How to review results</summary><p>Keep a dated copy after backfilling. A separate clean export with dates is equally useful. Review a monthly batch, or a few events for individual reviews. Keep one untouched future sample. Preselect the outcome, compare against a simple baseline after spreads, and group uncertainty by release date. Six observations are examples, never six independent strategies. Share only material you are authorised to share and omit client or internal details.</p></details>
+<details><summary>References and scope</summary><p>All prices are hypothetical classroom examples. No live data or external scripts. Use the following primary sources to check conventions and release times.</p><ul>
+<li><a href="https://www.cmegroup.com/education/articles-and-reports/fxo-vol-converter-user-guide">CME FX surface conventions</a> · <a href="https://www.optionseducation.org/advancedconcepts/understanding-options-greeks">OIC Greeks</a></li>
+<li><a href="https://www.federalreserve.gov/econres/ifdp/the-price-of-macroeconomic-uncertainty-evidence-from-daily-options.htm">Federal Reserve research on event pricing in equity options</a> • methodology inspiration only</li>
+<li><a href="https://www.bls.gov/schedule/news_release/cpi.htm">BLS CPI</a> · <a href="https://www.bls.gov/schedule/news_release/empsit.htm">BLS Employment Situation</a> · <a href="https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/index.htm">BoJ decisions</a></li>
+<li><a href="https://www.mof.go.jp/english/policy/jgbs/debt_management/guide.htm">Japan MOF guide</a> · <a href="https://www.mof.go.jp/english/policy/jgbs/auction/past_auction_results/">Auction results</a> · <a href="https://www.boj.or.jp/paym/market/sg/rfr1804c.htm">BoJ on yen OIS</a></li></ul></details></section><section id="page6" class="page strategy" hidden>
+<div class="intro"><div><small>07 &nbsp; / &nbsp; Strategies</small><h2>Build the payoff</h2></div><p>Select a structure, type your levels, then move the expiry spot. Each line includes what you paid or received. The ticket shows the exact call, put and USD positions.</p></div>
+<div class="layout"><aside><label>Strategy<select id="pkg"></select></label><p id="pkgWhy"></p><div id="pkgDates"></div><div class="fields" id="pkFields"></div><label>Additional hedge<select id="pkMode"><option value="none">None • original structure</option><option value="spot">Spot • offset initial delta</option><option value="fwd">Forward • offset initial delta</option><option value="manual">Spot • my signed amount</option><option value="custom">Forward • my signed amount</option></select></label>
+<label id="customRow" hidden>Extra USD millions (+ buy, − sell)<input type="number" step="any" value="-1" id="pkH"></label>
+<button id="matchV" class="fit top">Use Greeks screen inputs</button><button id="pkgReset" class="fit top">Reset examples</button>
+<p>One flat volatility for every leg. USD size is per unit of the strategy. The collar already includes a long USD spot position. The hedge menu adds a separate position.</p></aside>
+<div><article class="dark"><div class="numbers" id="pNums"></div><p id="pSpot"></p></article>
+<article class="block"><div class="row"><h2>Expiry P&amp;L</h2><small>Premium included</small></div>
+<div class="legend"><span class="key">Selected position</span><span class="key expiry" id="pkLabel"></span></div><div id="pkgFig"></div>
+<div class="row"><label for="outSlide">Move expiry spot</label><output id="outVal"></output></div><input type="range" id="outSlide" min="50" max="300" step=".01" value="162">
+<div class="notice" id="pWhat"></div><p id="pRisk"></p></article>
+<article><h2>Position ticket</h2><div id="legs" class="tbl"></div><p id="pHedge"></p><p class="mini">Premium is signed in pips. Positive means paid. Expiry cash excludes premium financing, spot carry, margin and transaction costs. No rebalancing or live execution. Examples with short options can lose much more than the premium received.</p></article>
+</div></div>
+<details open><summary>How to read the green line</summary><p>Read across to the exchange rate you think might prevail at expiry. Above zero is a gain. A flat segment means the next pip has no effect there. A steep line means substantial directional exposure. A kink marks a strike where a right starts to pay. The graph shows a finite window. An uncovered short call keeps losing as USDJPY rises beyond it.</p><p><b>Exercise.</b> Use the protective put with spot 162, centre strike 162 and wing distance 100 pips. Compare expiry at 159 and 165. Switch to the collar. Which option funded part of the insurance? Which upside did you give away? Then select the risk reversal alone to see what happens when there is no underlying spot position.</p></details>
+<details><summary>Choosing a hedge for a real exposure</summary><p><b>No additional hedge.</b> You accept the structure’s current directional exposure. For long USD spot the unhedged terminal result per dollar is final spot minus entry spot.</p><p><b>Spot delta hedge.</b> Offset the initial sensitivity with an opposite USD amount. A +0.35 delta on USD 2m suggests selling USD 700k to remove that local sensitivity. Changing spot, time or volatility changes the delta again. Rebalancing involves spreads, financing and gap risk.</p><p><b>Forward hedge.</b> A deliverable forward locks an exchange rate for a date. A USD receivable can be hedged by selling those dollars forward. Matching the full cash amount removes spot upside too. Delta-hedging an option is different. The model divides the opposite current spot delta by the USD discount factor because one forward dollar has that present spot sensitivity.</p><p><b>Static versus dynamic.</b> A hedge placed at entry stays fixed in these payoffs. A live delta hedge requires a sequence of executions and funding cash flows. A terminal price alone cannot tell you the P&amp;L of rebalancing.</p></details>
+<details><summary>Beyond the single-expiry diagram</summary><p><b>Calendar spread.</b> Sell a near call and buy a later one at a chosen strike. At the first expiry the longer call still has time value, so its remaining IV matters. Example: one expiry before a BoJ decision and one after it. Compare both vegas and the short leg’s gamma.</p><p><b>Seagull.</b> A collar plus another sold option that lowers upfront cost and can reopen downside below a second strike. Sketch the exact legs before calling it protection.</p><p><b>Digital.</b> A fixed payout if a specified condition is satisfied at the fixing. <b>Barrier.</b> A touch during a stated window can activate or extinguish the contract. Exact definitions, observation sources and settlement rules matter. These instruments need more than a vanilla expiry diagram.</p></details></section><section id="page7" class="page" hidden>
+<div class="intro"><div><small>08 &nbsp; / &nbsp; Formula notebook</small><h2>From quotes to cash</h2></div><p>Read the first three cards before the pricing maths. The worked numbers use your current vanilla in Greeks. Select a lesson there and return to see the calculations change.</p></div>
+<article class="block"><div class="row"><h2 id="fName"></h2><button onclick="go(0)">Change option inputs</button></div><div id="fCash"></div></article>
+<article class="block"><h2>Read the Greeks like a spot trader</h2><div id="fGreek" class="gloss"></div>
+<div class="notice" id="approx"></div><p class="mini">The small-move approximation uses starting sensitivities. It ignores cross-effects and higher orders. Exact repricing uses the new inputs simultaneously. A large difference is a reason to reprice the option.</p></article>
+<details open><summary>What do the symbols mean?</summary><div class="gloss top" id="symbols"></div></details>
+<details open><summary>Price a USDJPY vanilla by hand</summary><div id="fGK"></div>
+<p>Think of a USD call as receiving dollars and giving up yen if exercised. Discount each side in its own currency, then weight it with the model. The put flips those cash flows. Put–call parity is a useful error check for identical strikes, expiries and settlement.</p>
+<p>European exercise, flat continuously compounded rates, one volatility and ACT/365. The model ignores smile dynamics, option delivery lags and cross-currency basis. Far from the strike or right before expiry, a small quote error can dominate tiny time value.</p></details>
+<details><summary>The Greek equations and their units</summary><div id="fEquations"></div><p>These equations apply to a purchased option. A sold option reverses the signs. To combine legs, multiply each Greek by signed units and add. A position can begin almost delta neutral and still have significant gamma, vega or theta.</p></details>
+<details><summary>IV, daily bands, event risk and realised moves</summary>
+<div class="calc"><code>Day move in pips ≈ spot × IV points ÷ √252</code><p id="fDay"></p><p>Divide pips by 100 to get yen. This is a close-displacement scale. It does not promise where the daily high and low will be. The square-root rule assumes variance accumulates evenly. An announcement concentrates it.</p></div>
+<div class="calc"><code>7-day scale in pips ≈ spot × IV points × √(7/365)</code><p>A full week uses calendar time. A daily scale from 1W IV and an overnight event premium are different objects. Always check which release falls inside each expiry.</p></div>
+<div class="calc"><code>Realised vol % = 100 × √252 × sample SD of ln(close today / close yesterday)</code><p>Each log ratio describes the move between two closes. Standard deviation measures dispersion. Annualising lets us compare scales. Use 21 closes for 20 returns. Yesterday’s realised vol cannot reconstruct today’s skew.</p></div>
+<div class="calc"><code>Interval variance = σ₂² T₂ − σ₁² T₁</code><p>Square IV as a decimal and multiply by years to get total variance. Divide the difference by T₂ − T₁ and take the square root for forward volatility. Example: 1W 12% and 30-day 9% imply roughly 7.86% over days 8–30. A negative result calls for a quote and convention check.</p><p>To isolate an event, subtract assumed ordinary variance for the interval. The square root of the positive residual gives a possible jump scale. This proxy depends on the assumed ordinary vol and any other events in the interval.</p></div>
+<div class="calc"><code>RR = call IV − put IV &nbsp; • &nbsp; smile BF = (call IV + put IV) / 2 − ATM</code><p>RR is the difference. BF tells you how far the average wing sits from ATM. Invert using ATM + BF ± RR/2. This identity requires a simple smile butterfly. Check whether your feed quotes a broker strangle.</p></div>
+<div class="calc"><code>Break-even at expiry = strike ± premium in yen per USD</code><p>Add premium for a long call, subtract it for a long put. Use the total debit on both sides for a straddle. A 60-pip straddle at 162 breaks even at 161.40 and 162.60 before costs. At any earlier sale use the new option price instead.</p></div></details>
+<details><summary>Bond price, duration, DV01 and convexity</summary><p>The JGBs tab shows each discounted coupon, its time weight and a live comparison against full repricing.</p><div id="fBond"></div><button onclick="go(4)">Change the bond</button></details>
+<article class="block"><h2>Desk vocabulary</h2><input type="text" placeholder="Search carry, fixing, gamma, OIS…" id="lookup" aria-label="Search glossary"><div id="dictionary" class="gloss top"></div></article>
+</section><footer>USDJPY • Educational models, before costs. Scenarios and prices are hypothetical throughout. Edits stay in this tab and reset on reload. No connection to Excel or your terminal.</footer></main><script>
+const $=id=>document.getElementById(id), exp=Math.exp, ln=Math.log, sqrt=Math.sqrt
+function pdf(x){return exp(-x*x/2)/sqrt(2*Math.PI)}
+function N(x){let a=Math.abs(x),t=1/(1+0.2316419*a),v=pdf(a)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return x>=0?1-v:v}
+function model(x){
+ const {s,k,d,v,j,u,b}=x,T=d/365,r=j/100,q=u/100,w=v/100,A=exp(-q*T),B=exp(-r*T),F=s*A/B,h=w*sqrt(T)
+ if(!d)return {p:Math.max(0,b*(s-k)),F}
+ const a=(ln(F/k)+h*h/2)/h,c=a-h,delta=b*A*N(b*a),strike=b*k*B*N(b*c)
+ return {p:Math.max(0,s*delta-strike),delta,gamma:A*pdf(a)/(s*h),vega:s*A*pdf(a)*sqrt(T)/100,
+ theta:(-s*A*w*pdf(a)/(2*sqrt(T))+q*s*delta-r*strike)/365,jpy:strike*T/100,usd:-s*delta*T/100,F}
+}
+const specs=[['s','USDJPY spot',50,300,.001,3,''],['k','Strike',50,300,.001,3,''],['v','IV',0.1,60,.001,3,'%'],['d','Days left',0.01,730,.01,2,'d'],['j','JPY rate',-3,12,.001,3,'%'],['u','USD rate',-3,15,.001,3,'%'],['m','USD millions',.01,50,.01,2,'m']]
+const init={s:162,k:162,v:8,d:30,j:.75,u:4,b:1,m:2}
+const lessons=[
+ [{},{},'Buy the right to buy USD at 162. Move spot up 0.50 yen, then return it to 162 and raise IV from 8% to 9%. Compare how much you made from each move.'],
+ [{v:14,d:7},{v:8,d:6,s:162.30},'You called the direction correctly. Spot rose 30 pips after the event, but IV fell from 14% to 8% and a day passed. Look at the P&L breakdown, then raise IV back to 14%.'],
+ [{d:7},{d:1},'Six days pass at unchanged spot. Look at the lost time value. Move spot just above and below the strike to see how quickly delta changes when expiry is close.'],
+ [{b:-1,k:161,d:14},{s:159},'Start long USD 2m at 162 and buy a 161 USD put. Compare the unhedged position with the combined result at expiry. Raise spot to see the premium you give up for protection.']]
+let ref,x,idx=0,hedge=false
+const dec=(n,d=1)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),sg=(n,d=1)=>(n>=.5*10**(-d)?'+':'')+dec(Math.abs(n)<.5*10**(-d)?0:n,d)
+for(const [id,name,a,b,step] of specs){
+ if(id==='d')continue
+ $('controls').insertAdjacentHTML('beforeend','<div class="sl"><label class="row"><span>'+name+'</span><span><input aria-label="'+name+' exact" id="n'+id+'" type="number" step="any" min="'+a+'" max="'+b+'"> '+specs.find(q=>q[0]===id)[6]+'</span></label><input type="range" aria-label="'+name+' slider" id="'+id+'" min="'+a+'" max="'+b+'" step="'+step+'"></div>')
+ let n=$('n'+id)
+ const apply=y=>{x[id]=y;if(id==='k')pin();else render()}
+ $(id).oninput=()=>apply(+$(id).value)
+ n.oninput=()=>{if(n.value!==''&&n.validity.valid)apply(+n.value)}
+ n.onblur=()=>{n.value=x[id]}
+ n.onkeydown=e=>{if(e.key==='Enter')n.blur()}
+}
+function pin(){ref={...x};$('lesson').textContent='Comparison pinned. Change one input at a time, then combine spot, time and IV moves. Reset restores the lesson.';render()}
+function load(i){idx=i;let [a,z,msg]=lessons[i];ref={...init,...a};x={...ref,...z};hedge=i===3;$('lesson').textContent=msg;resetDates();render()}
+for(const el of document.querySelectorAll('[data-n]'))el.onclick=()=>load(+el.dataset.n)
+$('reset').onclick=()=>load(idx);$('pin').onclick=pin
+for(const [id,b] of [['call',1],['put',-1]])$(id).onclick=()=>{if(b!==x.b){x.b=b;hedge=false;pin()}}
+function render(){
+ for(const [id,name,a,b,step,d,unit] of specs){if(id==='d')continue;$(id).value=x[id];if(document.activeElement!==$('n'+id))$('n'+id).value=x[id]}
+ for(const el of document.querySelectorAll('[data-n]'))el.setAttribute('aria-pressed',+el.dataset.n===idx)
+ $('call').setAttribute('aria-pressed',x.b===1);$('put').setAttribute('aria-pressed',x.b===-1)
+ const y=model(x),p=model(ref).p,diff=y.p-p,amt=x.m*1e6,be=x.k+x.b*p
+ $('rights').textContent='Right to '+(x.b===1?'buy':'sell')+' USD at '+dec(x.k,3)+' yen per dollar at expiry. One pip on USD '+dec(x.m,2)+'m is ¥'+dec(amt/100,0)+'.'
+ $('price').textContent=dec(y.p*100);$('diff').textContent=sg(diff*100);$('pnl').textContent=sg(diff*amt,0)
+ $('pnl').style.color=diff<0?'#ffb78b':'#7ce1bf'
+ $('base').textContent='Pinned at '+dec(ref.s,3)+' spot  ·  '+dec(ref.v,3)+'% IV  ·  '+dec(ref.d,3)+' days  ·  '+dec(p*100)+' pips paid  ·  JPY '+dec(ref.j,2)+'%  /  USD '+dec(ref.u,2)+'%'
+ $('value').textContent='Current premium ¥'+dec(y.p*amt,0)+'  ·  Forward '+dec(y.F,3)+'  ·  Option expiry break-even '+dec(be,3)
+ $('ct').textContent=hedge?'Spot P&L at expiry · pips':'Option P&L in pips'
+ $('key1').textContent=hedge?'Long USD + put':'Value today less cost'
+ $('key2').textContent=hedge?'Long USD only':'At expiry less cost'
+ let intrinsic=Math.max(x.b*(x.s-x.k),0),expiry=intrinsic-p
+ $('insight').textContent=hedge?'At this spot at expiry, the long USD position alone makes '+sg((x.s-ref.s)*100)+' pips. With the put it makes '+sg((x.s-ref.s+expiry)*100)+' pips. The floor is '+sg((x.k-ref.s-p)*100)+' pips including premium, before carry and costs.':'If the option expired at '+dec(x.s,3)+', its payoff would be '+dec(intrinsic*100)+' pips. After the pinned premium, the result would be '+sg(expiry*100)+' pips. The spot slider sets the dot on the solid curve.'
+ let cards=[
+ ['Delta',sg(y.delta,3),'A 10-pip rise in spot adds about <em>'+sg(10*y.delta,2)+' pips</em> to the option. Equivalent spot exposure is '+sg(y.delta*x.m,2)+'m USD.'],
+ ['Gamma',dec(y.gamma,4),'For a 10-pip rise, delta changes by roughly <em>'+sg(y.gamma*.1,4)+'</em>. The displayed unit is change per one yen.'],
+ ['Vega',sg(100*y.vega,2)+' pips','For <em>+1 vol point</em>, such as 8% to 9%. At this size that is about ¥'+dec(y.vega*amt,0)+'.'],
+ ['Theta',sg(100*y.theta,2)+' pips','Local rate for <em>one calendar day passing</em>. Exact change over one day or to expiry if sooner is '+sg((model({...x,d:Math.max(0,x.d-1)}).p-y.p)*100,2)+' pips.'],
+ ['JPY rho',sg(y.jpy*100,2)+' pips','Sensitivity to a <em>100 bp rise in JPY rates</em>. A 25 bp increase adds about '+sg(y.jpy*25,2)+' pips.'],
+ ['USD rho',sg(y.usd*100,2)+' pips','Sensitivity to a <em>100 bp rise in USD rates</em>. A 25 bp increase adds about '+sg(y.usd*25,2)+' pips.']]
+ $('greeks').innerHTML=cards.map(([n,v,c])=>'<div><small>'+n+'</small><b>'+v+'</b><p>'+c+'</p></div>').join('')
+ let a={...ref},last=p,parts=[]
+ for(const [n,key] of [['Spot','s'],['Time','d'],['IV','v'],['JPY rate','j'],['USD rate','u']]){
+ a[key]=x[key];let z=model(a).p;parts.push(n+' <b>'+sg((z-last)*100,2)+'</b>');last=z}
+ $('walk').innerHTML=parts.join(' &nbsp; / &nbsp; ')+' &nbsp; = &nbsp; <b>'+sg(diff*100,2)+' pips</b> on the option. Rounding can affect the total.'
+ plot(p);if(window.moreMath)window.moreMath()
+}
+function plot(p){
+ let half=Math.max(1.5,Math.min(12,x.s*x.v/100*sqrt(x.d/365)*1.2)),lo=Math.min(x.s,x.k,ref.s)-half,hi=Math.max(x.s,x.k,ref.s)+half
+ function curves(s){let intrinsic=Math.max(x.b*(s-x.k),0)
+ return (hedge?[s-ref.s+intrinsic-p,s-ref.s]:[model({...x,s}).p-p,intrinsic-p]).map(v=>100*v)}
+ let spots=Array.from({length:241},(_,i)=>lo+(hi-lo)*i/240).concat([x.k,x.s]).sort((u,v)=>u-v)
+ let pts=spots.map(s=>[s,...curves(s)]),all=pts.flatMap(r=>r.slice(1)),min=Math.min(...all,0),max=Math.max(...all,0),pad=(max-min)*.08
+ min-=pad;max+=pad
+ const X=s=>66+630*(s-lo)/(hi-lo),Y=z=>236-207*(z-min)/(max-min),line=(a,b,c,d,color,dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>',txt=(a,b,t,anc='middle')=>'<text x="'+a+'" y="'+b+'" fill="#435961" text-anchor="'+anc+'" font-size="14">'+t+'</text>'
+ let h=''
+ for(let i=0;i<=4;i++){
+ const z=min+(max-min)*i/4,s=lo+(hi-lo)*i/4
+ h+=line(66,Y(z),696,Y(z),'#e5e9e6')+txt(58,Y(z)+5,dec(z,0),'end')+txt(X(s),261,dec(s,2))}
+ h+=line(66,Y(0),696,Y(0),'#819498')+line(X(x.k),29,X(x.k),236,'#acb8b5','4 4')+txt(Math.max(103,Math.min(652,X(x.k))),18,'K '+dec(x.k,3))
+ for(let i of [2,1])h+='<polyline points="'+pts.map(r=>X(r[0])+','+Y(r[i])).join(' ')+'" fill="none" stroke="'+(i===1?'#128671':'#bd6726')+'" stroke-width="'+(i===1?3.5:2.5)+'" stroke-dasharray="'+(i===1?'none':'8 5')+'"/>'
+ let cy=Y(curves(x.s)[0]);h+=line(X(x.s),cy,X(x.s),236,'#128671','3 3')+'<circle cx="'+X(x.s)+'" cy="'+cy+'" r="6" stroke="white" stroke-width="2" fill="#128671"/>'+txt(380,283,'USDJPY spot')
+ $('graph').innerHTML=h
+}
+load(0)
+const pages=['01  Greeks','02  RR & BF','03  IV crush','04  Replay','05  JGBs','06  Data kit','07  Strategies','08  Formulas']
+function go(i){if(window.moreMath)window.scrollTo(0,0);pages.forEach((t,j)=>{$('page'+j).hidden=i!==j;$('tab'+j).setAttribute('aria-pressed',i===j)})}
+pages.forEach((t,i)=>{$('menu').insertAdjacentHTML('beforeend','<button id="tab'+i+'">'+t+'</button>');$('tab'+i).onclick=()=>go(i)})
+go(0)
+function fields(section,items,draw){
+ let target=$(section+'Fields')
+ target.innerHTML=items.map(([k,t,v,a,b,h])=>'<label>'+t+'<input type="number" min="'+a+'" max="'+b+'" step="any" value="'+v+'" id="'+section+k+'" placeholder="'+(h||'')+'"></label>').join('')
+ function update(){
+ let values={}
+ for(const [k,t,v,a,b] of items){let e=$(section+k)
+ if(e.value===''||!e.validity.valid){target.setAttribute('data-error','true');target.lastElementChild.title='Check '+t;return false}
+ values[k]=+e.value}
+ target.removeAttribute('data-error');draw(values);return true}
+ for(let [k,t,v,a,b] of items){let e=$(section+k);e.required=true;e.oninput=update;e.onblur=()=>{if(!e.validity.valid){e.value=v;update()}}}
+ const set=opts=>{for(let [k,t,v] of items)$(section+k).value=opts[k]??v;update()}
+ return {set,update}
+}
+function presets(id,arr,fn){let box=$(id);arr.forEach(([title,obj],i)=>{let b=document.createElement('button');b.textContent=title;b.onclick=()=>fn(obj);box.appendChild(b)})}
+function table(headers,rows){return '<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function numbers(id,arr){$(id).innerHTML=arr.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')}
+const svg=(body,h=295,w=760)=>'<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>'
+const line=(a,b,c,d,col='#dce6e1',dash='',sw=1)=>'<line x1="'+a+'" x2="'+c+'" y1="'+b+'" y2="'+d+'" stroke="'+col+'" stroke-width="'+sw+'" stroke-dasharray="'+dash+'"/>'
+const txt=(x,y,t,an='middle',cc='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+an+'" class="'+cc+'">'+t+'</text>'
+const dot=(x,y,col='#137967',r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" stroke="white" stroke-width="1.5"/>'
+const path=(points,col,dash='')=>'<polyline points="'+points.join(' ')+'" stroke="'+col+'" stroke-width="3" stroke-dasharray="'+dash+'" fill="none"/>'
+function graph(id,pts,xlab,ylab,origin,mark,precision=2,digits=1,nodes=false){
+ const vals=pts.flatMap(p=>p.slice(1)),mn=Math.min(...vals,...(nodes?[]:[0])),mx=Math.max(...vals,...(nodes?[]:[0])),pad=Math.max(.01,(mx-mn)*.16),low=mn-pad,high=mx+pad
+ const x0=pts[0][0],x1=pts[pts.length-1][0],X=v=>92+(v-x0)*626/(x1-x0),Y=v=>237-(v-low)*196/(high-low)
+ let z=txt(12,20,ylab,'start','strong')
+ for(let i=0;i<=4;i++){let v=low+(high-low)*i/4,h=x0+(x1-x0)*i/4;z+=line(92,Y(v),718,Y(v))+txt(84,Y(v)+4,dec(v,digits),'end')+txt(X(h),260,dec(h,precision))}
+ if(low<=0&&high>=0)z+=line(92,Y(0),718,Y(0),'#94a6a2')
+ z+=line(X(origin),40,X(origin),237,'#6b7c82','4 4')
+ if(pts[0].length>2)z+=path(pts.map(p=>[X(p[0]),Y(p[2])]),'#bd6726','6 4')
+ z+=path(pts.map(p=>[X(p[0]),Y(p[1])]),'#128671')
+ if(nodes)pts.forEach(([x,y],i)=>{z+=dot(X(x),Y(y))+txt(X(x),Y(y)-11,['25P','ATM','25C'][i])})
+ if(mark)z+=dot(X(mark[0]),Y(mark[1]),'#122f38',6)
+ $(id).innerHTML='<div class="fig">'+svg(z+txt(405,286,xlab))+'</div>'
+}
+function invNormal(p){let a=-8,b=8;for(let i=0;i<55;i++){let c=(a+b)/2;if(N(c)<p)a=c;else b=c}return p===.5?0:(a+b)/2}
+function strikeFor(F,T,v,delta){let l=v/100*sqrt(T);return F*exp(.5*l*l-l*invNormal(delta>0?delta:1+delta))}
+const sm=fields('sm',[['F','Forward',162,50,300],['T','Days',30,1,730],['A','ATM %',8,.1,60],['R','RR25',-1.5,-20,20],['B','Smile BF25',.25,-10,20]],z=>{
+ let {F,T,A,R,B}=z;T/=365;let C=A+B+R/2,P=A+B-R/2,put=strikeFor(F,T,P,-.25),call=strikeFor(F,T,C,.25),atm=strikeFor(F,T,A,.5)
+ let delta=+$('wing').value/100,L=strikeFor(F,T,A,-delta),H=strikeFor(F,T,A,delta)
+ $('wingOut').textContent=dec(delta*100,0)+'Δ'
+ $('wingMsg').textContent='Put strike '+dec(L,3)+' · Call strike '+dec(H,3)+' · Separation '+dec((H-L)*100,1)+' pips. '+(delta===.5?'They meet at the same strike, so this comparison loses the wing information.':'Move to 50Δ to see the two strikes meet. At 10Δ they spread further apart.')
+ if(Math.min(C,P)<=0||!(put<atm&&atm<call)){$('smChart').innerHTML='<p class="note">Inconsistent smile. Require positive vols and ordered strikes. Reset with Base.</p>';$('smTable').innerHTML='';$('smHint').textContent='Check the inputs.';return}
+ graph('smChart',[[put,P],[atm,A],[call,C]],'JPY per USD','Vol %',atm,null,2,2,true)
+ $('smTable').innerHTML=table(['Node','Strike','Vol','Vol vs ATM'],[['USD put −25Δ',dec(put,3),dec(P,3),sg(P-A,3)],['Delta-neutral',dec(atm,3),dec(A,3),'—'],['USD call +25Δ',dec(call,3),dec(C,3),sg(C-A,3)]])
+ $('smHint').textContent=(R===0?'Both wings are equal.':(R>0?'USD calls':'USD puts')+' richer by '+dec(Math.abs(R),2)+' vol points.')+' Average wing IV is '+sg(B,2)+' points versus ATM.'
+})
+presets('smPreset',[['Base',{}],['Put bid',{R:-2.5,B:.75}],['Call offered',{R:-2.5,B:-.25}],['Both wings up',{B:1.25}]],o=>{sm.set(o);smileClock.set(smileClock.get())})
+$('wing').oninput=sm.update;sm.update()
+const cr=fields('cr',[['s','Spot before',162,50,300],['k','Strike',162,50,300],['v','IV before %',14,.01,100],['w','IV after %',8,.01,100],['d','Hours left',24,.01,8760],['t','Hours pass',.25,0,8760],['p','Spot Δ pips',30,-3000,3000],['m','USD m / leg',2,.01,100],['j','JPY rate %',.75,-4,15],['u','USD rate %',4,-4,15]],z=>{
+ let {s,k,v,w,d,t,p,m,j,u}=z,b=+$('product').value
+ if(t>d){$('crNums').innerHTML='Elapsed time exceeds hours to expiry.';for(let id of ['crText','crChart','crTbl','crExplain'])$(id).innerHTML='';return}
+ let val=(s,v,d)=>(b?[b]:[1,-1]).reduce((a,b)=>a+model({s,v,d:d/24,k,u,j,b}).p*100,0)
+ let end=s+p/100,base=val(s,v,d),p1=val(end,v,d),p2=val(end,v,d-t),p3=val(end,w,d-t),net=p3-base
+ numbers('crNums',[['Cost · pips',dec(base,2)],['P&L · pips',sg(net,2)],['P&L · yen',sg(net*m*1e4,0)]])
+ $('crText').textContent='Spot '+dec(end,3)+' • IV change '+sg(w-v,2)+' pts • '+dec(d-t,2)+' hours left. '+(b?'One option.':'One call and one put of equal USD amount.')
+ let width=Math.max(.5,Math.abs(p)/80,1.7*base/100,Math.abs(s-k)*1.2),lo=Math.max(1,s-width),hi=s+width
+ let points=Array.from({length:181},(_,i)=>lo+(hi-lo)*i/180).concat([end,k]).sort((a,b)=>a-b).map(y=>[y,val(y,w,d-t)-base,val(y,v,d-t)-base])
+ graph('crChart',points,'USDJPY after release','P&L · pips',s,[end,net])
+ $('crTbl').innerHTML=table(['Change in order','New mark · pips','Contribution'],[['Spot only',dec(p1,2),sg(p1-base,2)],['Time passes',dec(p2,2),sg(p2-p1,2)],['IV reprices',dec(p3,2),sg(p3-p2,2)]])
+ let loBE=k-base/100,hiBE=k+base/100
+ $('crExplain').textContent='Expiry break-even '+(b===1?dec(hiBE,3):b===-1?dec(loBE,3):dec(loBE,3)+' and '+dec(hiBE,3))+'. '+(b===0?'A straddle needs movement in either direction. ':p*b>0&&net<0?'Correct direction, losing option. ':'')+(t===d?'At expiry the IV input no longer affects payoff.':w<v?'Falling IV reduced remaining time value. It does not force spot to reverse.':'Look at the IV contribution separately from the spot change.')
+})
+$('product').onchange=cr.update
+presets('crPreset',[['Small beat',{b:0}],['Big move',{p:-185,b:0}],['Right direction',{b:1,d:168,t:24}],['Risk stays',{w:17,b:0}]],o=>{$('product').value=o.b;cr.set(o);let t=crushClock.get()[0];crushClock.set([t,t+(o.t??.25)*hour,t+(o.d??24)*hour])});cr.update()
+const variance=fields('var',[['s','Spot',162,50,300],['r','Ordinary vol %',8,.1,80],['a','Near hours',12,.01,8760],['b','Far hours',36,.02,8760],['c','Near IV %',8,.1,100],['d','Far IV %',14,.1,100]],({s,r,a,b,c,d})=>{
+ let raw=(d*d*b-c*c*a)/8760,resid=raw-r*r*(b-a)/8760
+ $('varOut').textContent=b<=a?'Far expiry must come later.':raw<0?'Negative incremental variance. Check quote times, conventions and liquidity.':('Interval volatility '+dec(sqrt(raw*8760/(b-a)),2)+'% annualised. '+(resid<=0?'No positive excess variance under this baseline.':'Residual jump scale ±'+dec(s*sqrt(resid),1)+' pips ('+dec(sqrt(resid),3)+'% of spot). Raise the ordinary vol assumption to see how the estimate falls.'))
+});variance.update()
+const sessions=[{"name": "NFP", "date": "Scenario 1", "start": "20:30", "bars": [[150, 150.105, 149.949, 150.017], [150.017, 150.084, 149.931, 150.049], [150.049, 150.123, 149.958, 150.007], [150.007, 150.07, 149.987, 150.023], [150.023, 150.044, 149.457, 149.55], [149.55, 149.718, 149.463, 149.629], [149.629, 149.788, 149.534, 149.71], [149.71, 149.81, 149.694, 149.706], [149.706, 149.792, 149.64, 149.764], [149.764, 149.855, 149.709, 149.77], [149.77, 149.946, 149.712, 149.86], [149.86, 149.895, 149.814, 149.867], [149.867, 149.908, 149.84, 149.88], [149.88, 149.953, 149.819, 149.939], [149.939, 150.043, 149.852, 149.981], [149.981, 150.003, 149.936, 149.971]], "iv": [8, 6.7], "prev": [149.72, 150.3], "band": [149.244, 150.756], "sma": 149.6}, {"name": "CPI", "date": "Scenario 2", "start": "20:30", "bars": [[150, 150.088, 149.956, 150.029], [150.029, 150.131, 150.008, 150.044], [150.044, 150.14, 149.968, 150.042], [150.042, 150.057, 149.945, 150.043], [150.043, 150.209, 150.021, 150.197], [150.197, 150.331, 150.175, 150.233], [150.233, 150.261, 150.218, 150.237], [150.237, 150.29, 150.159, 150.231], [150.231, 150.308, 150.15, 150.218], [150.218, 150.282, 150.132, 150.265], [150.265, 150.352, 150.183, 150.259], [150.259, 150.349, 150.163, 150.27], [150.27, 150.383, 150.182, 150.319], [150.319, 150.376, 150.265, 150.319], [150.319, 150.375, 150.266, 150.313], [150.313, 150.384, 150.213, 150.343]], "iv": [8, 7.2], "prev": [149.72, 150.3], "band": [149.244, 150.756], "sma": 149.6}, {"name": "NFP", "date": "Scenario 3", "start": "20:30", "bars": [[150, 150.064, 149.932, 150.001], [150.001, 150.02, 149.89, 149.965], [149.965, 150.058, 149.875, 149.966], [149.966, 150.007, 149.878, 149.915], [149.915, 150.276, 149.871, 150.219], [150.219, 150.272, 150.146, 150.165], [150.165, 150.224, 150.081, 150.124], [150.124, 150.229, 150.097, 150.131], [150.131, 150.152, 149.997, 150.067], [150.067, 150.149, 149.895, 149.984], [149.984, 150.036, 149.846, 149.925], [149.925, 149.986, 149.798, 149.843], [149.843, 149.86, 149.725, 149.789], [149.789, 149.808, 149.708, 149.761], [149.761, 149.861, 149.715, 149.742], [149.742, 149.782, 149.542, 149.641]], "iv": [8, 7.7], "prev": [149.72, 150.3], "band": [149.244, 150.756], "sma": 149.6}, {"name": "CPI", "date": "Scenario 4", "start": "20:30", "bars": [[150, 150.062, 149.914, 149.943], [149.943, 150.034, 149.899, 149.938], [149.938, 150.002, 149.886, 149.918], [149.918, 150.007, 149.889, 149.938], [149.938, 150.009, 149.643, 149.682], [149.682, 149.764, 149.621, 149.719], [149.719, 149.785, 149.614, 149.675], [149.675, 149.767, 149.578, 149.687], [149.687, 149.726, 149.593, 149.706], [149.706, 149.814, 149.649, 149.738], [149.738, 149.804, 149.646, 149.709], [149.709, 149.834, 149.664, 149.747], [149.747, 149.86, 149.668, 149.782], [149.782, 149.846, 149.664, 149.707], [149.707, 149.784, 149.591, 149.682], [149.682, 149.755, 149.662, 149.694]], "iv": [8, 8.2], "prev": [149.72, 150.3], "band": [149.244, 150.756], "sma": 149.6}, {"name": "BoJ", "date": "Scenario 5", "start": "09:00", "bars": [[150, 150.042, 149.907, 150.0], [150.0, 150.022, 149.883, 149.943], [149.943, 150.058, 149.921, 149.967], [149.967, 150.032, 149.901, 149.964], [149.964, 150.375, 149.878, 150.276], [150.276, 150.4, 150.228, 150.31], [150.31, 150.347, 150.159, 150.258], [150.258, 150.271, 150.207, 150.249], [150.249, 150.27, 150.171, 150.236], [150.236, 150.267, 150.185, 150.218], [150.218, 150.264, 150.084, 150.183], [150.183, 150.214, 150.133, 150.173], [150.173, 150.235, 150.118, 150.134], [150.134, 150.214, 150.099, 150.148], [150.148, 150.249, 150.069, 150.157], [150.157, 150.25, 150.061, 150.169], [150.169, 150.195, 150.07, 150.17], [150.17, 150.234, 150.067, 150.142], [150.142, 150.171, 150.018, 150.083], [150.083, 150.157, 150.026, 150.038], [150.038, 150.111, 149.899, 149.99], [149.99, 150.033, 149.864, 149.93], [149.93, 149.94, 149.848, 149.907], [149.907, 150.026, 149.807, 149.952], [149.952, 150.005, 149.807, 149.895], [149.895, 149.956, 149.834, 149.936], [149.936, 149.952, 149.912, 149.923], [149.923, 149.955, 149.858, 149.905]], "iv": [8, 8.7], "prev": [149.72, 150.3], "band": [149.244, 150.756], "sma": 149.6}, {"name": "BoJ", "date": "Scenario 6", "start": "09:00", "bars": [[150, 150.074, 149.93, 150.025], [150.025, 150.112, 149.956, 149.985], [149.985, 150.054, 149.929, 149.995], [149.995, 150.032, 149.939, 149.961], [149.961, 150.03, 149.507, 149.522], [149.522, 149.619, 149.512, 149.525], [149.525, 149.602, 149.481, 149.58], [149.58, 149.598, 149.458, 149.55], [149.55, 149.597, 149.529, 149.575], [149.575, 149.664, 149.516, 149.626], [149.626, 149.725, 149.53, 149.681], [149.681, 149.822, 149.639, 149.761], [149.761, 149.811, 149.662, 149.789], [149.789, 149.937, 149.713, 149.851], [149.851, 149.936, 149.734, 149.816], [149.816, 149.882, 149.797, 149.82], [149.82, 149.914, 149.723, 149.831], [149.831, 149.879, 149.767, 149.847], [149.847, 149.901, 149.78, 149.87], [149.87, 149.988, 149.855, 149.941], [149.941, 150.068, 149.849, 150.024], [150.024, 150.144, 149.97, 150.106], [150.106, 150.155, 150.06, 150.103], [150.103, 150.13, 150.015, 150.082], [150.082, 150.16, 150.024, 150.048], [150.048, 150.131, 149.973, 150.089], [150.089, 150.136, 150.011, 150.095], [150.095, 150.109, 149.996, 150.097]], "iv": [8, 9.2], "prev": [149.72, 150.3], "band": [149.244, 150.756], "sma": 149.6}]
+$('session').innerHTML=sessions.map((e,i)=>'<option value="'+i+'">'+e.date+' • '+e.name+'</option>').join('')
+$('evFields').innerHTML=[['level','Pre-marked S/R'],['begin','Daily swing start'],['finish','Daily swing finish']].map(([k,t])=>'<label>'+t+'<input type="number" id="'+k+'" placeholder="Optional" min="50" max="300" step="any"></label>').join('')
+let fixed=false
+const current=()=>sessions[+$('session').value],evIds=['level','begin','finish','showPrev','showSma','showBand','showFib']
+function lock(){fixed=true;for(let id of evIds)$(id).disabled=true;$('lock').textContent='Levels locked';$('lock').disabled=true}
+function rewind(clear=false){
+ fixed=false;for(let id of evIds)$(id).disabled=false;$('lock').textContent='Lock levels';$('lock').disabled=false
+ if(clear)for(let id of evIds.slice(0,3))$(id).value=''
+ $('bars').max=current().bars.length;$('bars').value=4;tape()
+}
+function tape(){
+ let e=current(),n=+$('bars').value,bars=e.bars.slice(0,n),bj=e.name==='BoJ'
+ if(n>4&&!fixed)lock()
+ const at=j=>{let a=(+e.start.slice(0,2)*60 + +e.start.slice(-2)+15*j)%1440;return String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0')}
+ $('evName').textContent=e.name+' · '+e.date+' · '+at(n)
+ let marks=[],add=(lab,y,col)=>marks.push([lab,y,col])
+ if($('showPrev').checked){add('Prior L',e.prev[0],'#267099');add('Prior H',e.prev[1],'#267099')}
+ if($('showBand').checked){add('IV low',e.band[0],'#8d5997');add('IV high',e.band[1],'#8d5997')}
+ if($('showSma').checked)add('D 50',e.sma,'#945719')
+ let valid=k=>$(k).value!==''&&$(k).validity.valid
+ if(valid('level'))add('S/R',+$('level').value,'#162c39')
+ let a=+$('begin').value,b=+$('finish').value
+ let fibOK=valid('begin')&&valid('finish')&&a!==b
+ if($('showFib').checked&&fibOK)for(let f of [.382,.5,.618])add(dec(f*100,1)+'%',b-(b-a)*f,'#b56b1b')
+ $('fibInfo').textContent=$('showFib').checked&&!fibOK?'Enter two different confirmed swing prices.':''
+ let ls=bars.map(x=>x[2]),hs=bars.map(x=>x[1]),l=Math.min(...ls),h=Math.max(...hs),pad=Math.max(.15,(h-l)*.23),lo=l-pad,hi=h+pad
+ let X=i=>76+558*i/e.bars.length,Y=v=>314-279*(v-lo)/(hi-lo),z=''
+ for(let i=0;i<=5;i++){let y=lo+(hi-lo)*i/5;z+=line(76,Y(y),638,Y(y))+txt(70,Y(y)+4,dec(y,3),'end')}
+ for(let i=0;i<=e.bars.length;i+=4)z+=txt(X(i),339,at(i))
+ if(!bj)z+=line(X(4),33,X(4),315,'#aa6634','6 4',2)+txt(X(4),20,'Release')
+ if(bj)z+=txt(76,20,'Session window • no release marker','start')
+ let placed=32
+ for(let [t,p,c] of [...marks].sort((a,b)=>b[1]-a[1])){
+ if(p>hi||p<lo)continue
+ let y=Math.max(Y(p),placed);z+=line(76,Y(p),638,Y(p),c,'5 3',1.6)+line(638,Y(p),652,y,c)+txt(656,y+4,t,'start');placed=y+17}
+ bars.forEach(([o,h,l,c],i)=>{let x=X(i+.5),col=c>=o?'#087965':'#b74e3c'
+ z+=line(x,Y(h),x,Y(l),col,'',1.6)+line(x,Y(o),x,Y(c)+(c===o?1:0),col,'',Math.min(17,335/e.bars.length))})
+ $('tape').innerHTML=svg(z,356)
+ let spot=bars[n-1][3],anchor=bars[3][3]
+ $('evRead').textContent='Last '+dec(spot,3)+' • '+sg((spot-anchor)*100,1)+' pips since '+at(4)+' • Range seen '+dec((h-l)*100,1)+' pips'
+ $('evMarks').innerHTML=marks.map(([lab,y,c])=>'<span class="pill" style="color:'+c+'">'+lab+' '+dec(y,3)+(y<lo?' ↓':y>hi?' ↑':'')+'</span>').join('')
+ $('evStamp').textContent='Scale uses revealed bars only. Arrows mark off-screen levels. '+(bj?'The 10:00 HKT baseline is a clock reference, not a BoJ timestamp.':'The final bar before the scheduled announcement ends at 21:30 HKT.')
+ let what=n===4?'Mark a level first, then advance. Which side of it must the next bar close on to support your view?':bj?'Compare morning and afternoon price action. A separate statement and press conference complicate a single-event interpretation.':'Initial 15m close '+sg((bars[4][3]-anchor)*100,1)+' pips.'+(n>=8?' At +60m, spot was '+sg((bars[7][3]-anchor)*100,1)+' pips versus the pre-release mark.':' Advance to the one-hour close before judging persistence.')
+ if(valid('level')&&n>4){let q=+$('level').value;what+=' Latest close is '+sg((spot-q)*100,1)+' pips versus your level.'}
+ if(n===e.bars.length)what+=' Simulated path. Compare your preselected level with the last close. Does the first move survive?'
+ $('evNote').textContent=what
+ $('evIV').textContent=n===e.bars.length?'Simulated daily 1W ATM marks, prior → event date, '+dec(e.iv[0],4)+' → '+dec(e.iv[1],4)+' ('+sg(e.iv[1]-e.iv[0],4)+' vol pts). The event-date mark can include hours outside the replay. These are rolling daily tenors, so they cannot establish intraday crush.':'Prior daily ATM '+dec(e.iv[0],4)+'%. Reveal the full window to see the later daily quote.'
+ $('lastBar').disabled=n===4;$('nextBar').disabled=n===e.bars.length
+}
+for(let id of [...evIds,'bars'])$(id).oninput=tape
+$('session').onchange=()=>rewind(true);$('lock').onclick=lock;$('rewind').onclick=()=>rewind()
+$('nextBar').onclick=()=>{$('bars').value=+$('bars').value+1;tape()}
+$('lastBar').onclick=()=>{$('bars').value=+$('bars').value-1;tape()}
+$('endBar').onclick=()=>{$('bars').value=$('bars').max;tape()};rewind()
+function bondPrice(y,c,n){let sum=0;for(let i=1;i<=2*n;i++)sum+=(c/2+(i===2*n?100:0))/(1+y/200)**i;return sum}
+let yrs=10
+const bonds=fields('bond',[['c','Annual coupon %',1.5,0,15],['y','Starting yield %',2,-2,15],['d','Yield change bp',10,-150,300],['m','Face JPY millions',100,1,100000]],({c,y,d,m})=>{
+ let price=f=>bondPrice(f,c,yrs),v=price(y),dv=(price(y-.01)-price(y+.01))/2,dur=dv*1e4/v,shock=p=>price(y+p/100),p=shock(d),cash=(p-v)*m*1e4
+ if(window.calcReady)couponWalk(c,y,yrs,m,d,v,dv,cash);numbers('bondNums',[['Price per 100',dec(v,3)],['Duration · yr',dec(dur,2)],['DV01 · yen',dec(dv*m*1e4,0)]])
+ $('bondDesc').textContent=yrs+'Y • yield '+dec(y,3)+'% → '+dec(y+d/100,3)+'% • new price '+dec(p,3)+' • long bond P&L ¥'+sg(cash,0)
+ let step=Math.max(40,Math.abs(d)*1.15)
+ graph('bondFig',Array.from({length:121},(_,i)=>{let a=step*(i/60-1);return[a,shock(a)-v,-dv*a]}),'Yield change in basis points','Price change per 100',0,[d,p-v],0,2)
+ $('bondText').innerHTML='<p>Linear DV01 estimate <b>¥'+sg(-dv*d*m*1e4,0)+'</b>. Full repricing differs by ¥'+sg(cash+dv*d*m*1e4,0)+'.</p><p>Annual coupon cash ¥'+dec(m*c*1e4,0)+' • current yield '+dec(c/v*100,3)+'%. Select another maturity to hold yield, face and coupon constant and isolate duration.</p>'
+})
+function changeMat(a){yrs=a;Array.from($('bondMat').children).forEach(e=>e.setAttribute('aria-pressed',e.textContent===a+'Y'));bonds.update()}
+presets('bondMat',[2,5,10,20,30,40].map(n=>[n+'Y',n]),changeMat);changeMat(10)
+const curves=fields('curve',[['u','US 2Y Δ bp',1,-200,200],['j','JP 2Y Δ bp',9,-200,200],['v','US 10Y Δ bp',1,-200,200],['k','JP 10Y Δ bp',4,-200,200],['l','JP 30Y Δ bp',2,-200,200],['p','USDJPY Δ pips',-45,-2000,2000]],({u,j,v,k,l,p})=>{
+ let r=u-j,s=v-k,a=k-j,h=l-k
+ $('curveOut').innerHTML=[['US−JP 2Y',r,'Relative front end'],['US−JP 10Y',s,'Long spread'],['JP 2s10s',a,a>0?'Steeper':a<0?'Flatter':'Unchanged'],['JP 10s30s',h,h>0?'Steeper':h<0?'Flatter':'Unchanged']].map(([key,val,t])=>'<div><small>'+key+'</small><b>'+sg(val,1)+' bp</b><p>'+t+'</p></div>').join('')
+ $('curveMsg').textContent=(p*r>0?'Spot and the 2Y differential moved in the same direction.':p*r<0?'Spot diverged from the front spread. Check timing and other drivers before treating this as mispricing.':'At least one leg is flat. Check for stale quotes.')+' '+(Math.abs(j)>Math.abs(u)?'Japan led the front spread change in magnitude. Check TONA OIS.':Math.abs(j)<Math.abs(u)?'The US leg dominated the short spread move. Check SOFR OIS.':'Both front legs moved by the same absolute amount.')+(l>k&&k>j?' Long-end weakness warrants checking supply and auction news.':'')
+})
+presets('curvePreset',[['BoJ repricing',{}],['US surprise',{u:12,j:0,v:8,k:0,l:0,p:70}],['JGB supply',{u:0,j:1,v:1,k:6,l:14,p:18}],['Both rally',{u:-10,j:-3,v:-7,k:-4,l:-4,p:-36}]],curves.set);curves.update()
+function quiz(id,title,choices,correct,reason){
+ let q=$(id);q.className='block';q.innerHTML='<article><small>Desk check</small><h2>'+title+'</h2><div class="buttons"></div><p aria-live="polite" class="quizresult"></p></article>'
+ choices.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>{q.querySelector('p').textContent=(i===correct?'Correct. ':'Try again. ')+reason};q.querySelector('div').appendChild(b)})
+}
+quiz('q1','ATM is 8, RR is −2 and smile BF is 0.5. What is 25Δ USD put IV?',['7.5%','8.5%','9.5%'],2,'The average wing is 8.5. The put sits one point above that average.')
+quiz('q2','Spot rises 40 pips, IV falls and your call loses money. What can you infer?',['Spot must reverse','The fall in time value outweighed the spot gain','The buyer was a hedge fund'],1,'Under fixed rates and strike, the lost time and IV value can exceed the gain from spot. This says nothing about who traded.')
+quiz('q4','US 2Y rises 4 bp and Japan 2Y rises 9 bp. What happened to US minus JP?',['+13 bp','−5 bp','+5 bp'],1,'Subtract Japan’s change from the US change. The differential narrowed even though both bond markets sold off.')
+function csv(id,name,head,rows=[]){
+ $(id).onclick=()=>{
+ let payload=[head,...rows].join('\r\n')+'\r\n',url=URL.createObjectURL(new Blob([payload],{type:'text/csv;charset=utf-8'})),a=document.createElement('a')
+ a.href=url;a.download='USDJPY-'+name+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)
+ }}
+csv('csvDay','Surface','ny_date,open,high,low,close,atm_1w,atm_1m,rr25_1m,rr25_1w,bf25_1m,atm_3m,put25_1m,call25_1m,bf25_1w,asof_with_offset,source,atm_type,delta_type,rr_sign,bf_type,cut,quote_side')
+const head='event_id,event_stage,release_with_offset,mark,observed_with_offset,spot_bid,spot_ask,contract_expiry_with_offset,strike,fixed_iv_bid,fixed_iv_ask,atm_iv,rr25,straddle_bid_pips,straddle_ask_pips,us2_pct,jp2_pct,quote_age_seconds,primary_level,source_of_level,swing_start,swing_end,ma_period,ma_price,consensus,first_print,revisions,secondary_details,notes,source,quote_conventions'
+csv('csvEvent','Events',head,['T-30','T-5','T+5','T+15','T+60','NY close'].map(t=>head.split(',').map((_,i)=>i===3?t:'').join(',')))
+csv('csvRates','Rates','timestamp_with_offset,bar_minutes,bar_start_or_end,usdjpy_open,high,low,close,us2_yield_pct,jp2_yield_pct,us10_yield_pct,jp10_yield_pct,us2_age_sec,jp2_age_sec,us10_age_sec,jp10_age_sec,tona_3m,sofr_3m,tona_6m,sofr_6m,tona_1y,sofr_1y,jp5_yield_pct,jp30_yield_pct,jgb_future_price,contract,source')
+
+const hour=3600000,day=24*hour,epoch=Math.floor((Date.now()+8*hour)/60000)*60000
+const stamp=t=>new Date(t).toISOString().slice(0,16)
+function clock(el,id,names,offsets,apply){
+ el.classList.add('dates')
+ el.innerHTML=names.map((title,i)=>'<label>'+title+' · HKT<input type="datetime-local" id="'+id+i+'" required></label>').join('')+'<output aria-live="polite"></output>'
+ const inputs=names.map((_,i)=>$(id+i)),out=el.querySelector('output')
+ let times=[]
+ function sync(changed){
+  let t=inputs.map(e=>Date.parse(e.value+'Z')),error=t.some(v=>!Number.isFinite(v))?'Fill in all dates.':apply(t,changed,false)
+  if(error){el.classList.add('bad');out.textContent=error+' Last valid values shown.';return}
+  el.classList.remove('bad');times=t;let gap=(t[t.length-1]-t[0])/hour
+  out.textContent=dec(gap/24,3)+' days • '+dec(gap,2)+' hours'+(names.length===3?' total':' left')
+  let suffix=apply(t,changed,true)
+  if(suffix)out.textContent+=' • '+suffix
+ }
+ function set(t){inputs.forEach((f,i)=>{f.value=stamp(t[i])});sync(-1)}
+ inputs.forEach((f,i)=>f.oninput=()=>sync(i))
+ set(offsets.map(v=>epoch+v*hour))
+ return {set,get:()=>times}
+}
+const invalidGap=(a,b)=>b-a<60000||b-a>3650*day?'Select a later expiry within ten years.':''
+function resetDates(){if(typeof window.syncClock==='function')window.syncClock()}
+const vanillaClock=clock($('vanDates'),'vanTime',['Valuation','Expiry'],[0,x.d*24],(t,i,ok)=>{
+ if(!ok)return invalidGap(...t)
+ x.d=(t[1]-t[0])/day
+ if(i===1){ref={...x};$('lesson').textContent='New expiry selected. Current inputs pinned for this contract.'}
+ render()
+})
+window.syncClock=()=>vanillaClock.set([epoch,epoch+x.d*day])
+function clockHook(id,anchor,keys,names,delays,handler){
+ let holder=document.createElement('div');$(anchor).before(holder)
+ for(const k of keys){let node=$(k);node.closest('label').hidden=true;node.min=0;node.max=999999}
+ return clock(holder,id,names,delays,handler)
+}
+const smileClock=clockHook('sClock','smFields',['smT'],['Observation','Expiry'],[0,720],(t,i,ok)=>{
+ if(!ok)return invalidGap(...t)
+ $('smT').value=(t[1]-t[0])/day;sm.update()
+})
+const crushClock=clockHook('cClock','crFields',['crd','crt'],['Before','After','Expiry'],[0,.25,24],(t,i,ok)=>{
+ if(!ok)return invalidGap(t[0],t[2])||(t[1]<t[0]||t[1]>t[2]?'After must fall between start and expiry.':'')
+ $('crd').value=(t[2]-t[0])/hour;$('crt').value=(t[1]-t[0])/hour;cr.update();return dec((t[2]-t[1])/day,3)+' days left after'
+})
+const varClock=clockHook('vClock','varFields',['vara','varb'],['Observation','Near expiry','Far expiry'],[0,12,36],(t,i,ok)=>{
+ if(!ok)return invalidGap(t[0],t[1])||invalidGap(t[1],t[2])
+ $('vara').value=(t[1]-t[0])/hour;$('varb').value=(t[2]-t[0])/hour;variance.update();return dec((t[1]-t[0])/day,3)+' days to near'
+})
+$('varFields').parentElement.classList.add('wideDates')
+function pipControls(id){
+ const e=$(id),w=document.createElement('span');w.className='pipper'
+ const label=e.closest('label');if(label&&label.closest('.fields,.field3'))label.classList.add('piplab')
+ e.classList.add('pipstep');e.step='any';e.before(w)
+ function bump(dir){
+ let v=e.value===''?162:+e.value
+ const next=Math.min(+e.max||999,Math.max(+e.min||0,(Math.round(v*1000)+10*dir)/1000))
+ e.value=next.toFixed(3);e.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ function arrow(dir){let btn=document.createElement('button');btn.type='button';btn.textContent=dir===1?'＋':'−';btn.title=dir===1?'Add 1 pip':'Subtract 1 pip';btn.setAttribute('aria-label',btn.title+' '+id);btn.onclick=event=>{event.preventDefault();bump(dir)};w.appendChild(btn)}
+ arrow(-1);w.appendChild(e);arrow(1)
+ e.addEventListener('keydown',ev=>{if(['ArrowUp','ArrowDown'].includes(ev.key)){ev.preventDefault();bump(ev.key==='ArrowUp'?1:-1)}})
+}
+function onePipSlider(id){let s=$(id);s.addEventListener('keydown',e=>{if(/^Arrow/.test(e.key)){e.preventDefault();let d=['ArrowUp','ArrowRight'].includes(e.key)?1:-1;s.value=(+s.value+.01*d).toFixed(3);s.dispatchEvent(new Event('input'))}})}
+function vanHedge(){
+ const mode=$('vMode').value,base=model(ref),y=model(x),frac=+$('vFrac').value/100,amt=x.m*1e6
+ const hedged=mode!=='none',f=mode==='fwd',qty=hedged?-base.delta*frac*(f?exp(ref.u/100*ref.d/365):1):0
+ const hp=f?qty*exp(-x.j/100*x.d/365)*(y.F-base.F):qty*(x.s-ref.s)
+ const currentDelta=y.delta+qty*(f?exp(-x.u/100*x.d/365):1)
+ $('vEcho').textContent=dec(frac*100,0)+'%';$('vFrac').disabled=!hedged
+ $('vCash').innerHTML='<b>'+(!hedged?'No additional hedge':(qty<0?'Sell ':'Buy ')+dec(Math.abs(qty*x.m),4)+'m USD '+(f?'forward at '+dec(base.F,3):'spot at '+dec(ref.s,3)))+'</b><p>Hedge P&L ¥'+sg(hp*amt,0)+' • Combined ¥'+sg((y.p-base.p+hp)*amt,0)+'</p><p>Remaining delta '+sg(currentDelta*x.m,3)+'m USD. '+(hedge?'Lesson 04’s separate long spot is excluded from this panel.':'The premium chart above stays option-only.')+'</p>'
+}
+$('vMode').onchange=vanHedge;$('vFrac').oninput=vanHedge
+const packages=[
+ ['Long USD call',0,[[1,0,1]],'Buy USD upside. A 162 call pays 200 pips before cost at 164.','Loss is limited to premium. A rise smaller than the premium can still lose money.'],
+ ['Long USD put',0,[[-1,0,1]],'Buy the right to sell USD. A 162 put pays 200 pips before cost at 160.','The premium is at risk. Below the strike, each further pip down adds one pip at expiry.'],
+ ['Bull call spread',0,[[1,0,1],[1,1,-1]],'Buy one call and sell a higher call. A 162/163 spread pays up to 100 pips before cost.','The initial debit is at risk. The higher strike caps gains.'],
+ ['Bear put spread',0,[[-1,0,1],[-1,-1,-1]],'Buy a put and sell a lower put. A 162/161 spread reaches full value at 161 or lower.','The protection stops increasing below the lower strike. Loss is limited to cost.'],
+ ['Long straddle',0,[[1,0,1],[-1,0,1]],'Buy both rights at one strike. A 162 straddle pays the absolute distance from 162.','Both premiums can be lost. Before expiry an IV fall can offset the gain from spot.'],
+ ['Long strangle',0,[[-1,-1,1],[1,1,1]],'Buy a low put and high call. At 162 a 161/163 strangle has no exercise value.','Between the strikes both expire worthless. Beyond either wing the move still needs to cover both premiums.'],
+ ['Bullish risk reversal',0,[[1,1,1],[-1,-1,-1]],'Buy a higher call and sell a lower put. At 159 a short 161 put loses 200 pips before premiums.','The sold put creates substantial downside exposure even when entry cost is small.'],
+ ['Bearish risk reversal',0,[[-1,-1,1],[1,1,-1]],'Buy a lower put and sell a higher call. A fall through the put strike adds intrinsic value.','Loss on the sold USD call is unbounded in this model.'],
+ ['Protective put',1,[[-1,-1,1]],'Long spot and a put below entry. With entry 162 and strike 161 the expiry loss stops growing below 161.','The floor costs premium. You keep upside after that cost.'],
+ ['Collar',1,[[-1,-1,1],[1,1,-1]],'Protect long USD with a put and sell a call to fund part of it. Compare strikes 161 and 163 with entry 162.','The put sets a floor. The call caps gains. Cost need not be zero.'],
+ ['Covered call',1,[[1,1,-1]],'Buy USD and sell a call on the same amount. Collect a premium in return for surrendering gains above the strike.','The credit provides limited protection when USD falls.'],
+ ['Long call butterfly',0,[[1,-1,1],[1,0,-2],[1,1,1]],'Buy both outer calls and sell two centre calls. The payoff peaks at the middle strike.','Outside the wings you lose the debit. This payoff differs from a smile BF quote.'],
+ ['Iron condor',0,[[-1,-2,1],[-1,-1,-1],[1,1,-1],[1,2,1]],'Sell a strangle and buy wider wings. Keep the credit if spot finishes between the short strikes.','The outer options limit loss to one wing width less the credit before costs.'],
+ ['Unhedged USD spot',1,[],'Buy USD today. If spot goes from 162 to 161 you lose 100 pips.','Try selling the same amount with a manual forward and change expiry spot. The combined payoff stays flat.']
+]
+$('pkg').innerHTML=packages.map((v,i)=>'<option value="'+i+'">'+v[0]+'</option>').join('')
+let pkD=30
+const pack=fields('pk',[['s','USDJPY spot',162,50,300],['k','Centre strike',162,50,300],['a','Wing gap · pips',100,1,1000],['v','Flat IV %',8,.1,80],['m','USD m',2,.01,100],['u','USD %',4,-3,15],['j','JPY %',.75,-3,15],['z','Expiry spot',161,50,300]],z=>{
+ let [name,spot,split,why,risk]=packages[+$('pkg').value],mode=$('pkMode').value,f=['fwd','custom'].includes(mode),manual=['custom','manual'].includes(mode)
+ $('customRow').hidden=!manual;$('pkgWhy').textContent=why
+ const {s,k,a,v,m,j,u}=z,t=pkD/365,F=s*exp((j-u)/100*t),df=exp(-u/100*t)
+ let legs=split.map(([b,l,q])=>{let strike=k+l*a/100;return {b,q,k:strike,...model({b,s,k:strike,v,d:pkD,j,u})}})
+ let prem=legs.reduce((n,l)=>n+l.p*l.q,0),delta=legs.reduce((n,l)=>n+l.delta*l.q,spot)
+ let unit=manual?(+$('pkH').value||0)/m:mode==='none'?0:-delta/(f?df:1),hedgePrice=f?F:s
+ const original=y=>spot*(y-s)+legs.reduce((n,l)=>n+l.q*Math.max(l.b*(y-l.k),0),0)-prem,withH=y=>original(y)+unit*(y-hedgePrice)
+ const rows=legs.map(l=>[(l.q>0?'Buy ':'Sell ')+Math.abs(l.q)+(l.b>0?' call':' put'),dec(l.k,3),sg(l.q*l.p*100,2),sg(l.q*l.delta*m,3)])
+ if(spot)rows.unshift(['Long USD spot',dec(s,3),'—',sg(m,3)])
+ if(mode!=='none')rows.push([f?'Extra forward':'Extra spot',dec(hedgePrice,3),'—',sg(unit*m*(f?df:1),3)])
+ $('legs').innerHTML=table(['Leg','Level','Premium','Δ USD m'],rows)
+ $('pHedge').textContent='Initial Δ '+sg(delta*m,3)+'m USD. '+(mode==='none'?'No extra hedge.':(unit<0?'Sell ':'Buy ')+dec(Math.abs(unit*m),4)+'m USD '+(f?'forward':'spot')+' at '+dec(hedgePrice,3)+'.')+' New Δ '+sg((delta+unit*(f?df:1))*m,3)+'m USD.'
+ let y=z.z,cash=withH(y)*m*1e6
+ numbers('pNums',[['Net cost · pips',sg(prem*100,2)],['P&L · pips',sg(withH(y)*100,2)],['P&L · JPY',sg(cash,0)]])
+ $('pSpot').textContent='Expiry spot '+dec(y,3)+'  •  Fair forward '+dec(F,3)+'  •  '+dec(pkD,3)+' days. Premium credits appear negative.'
+ $('pRisk').textContent=risk+(mode!=='none'?' Additional hedges change the risk limits described here.':'')
+ $('pWhat').textContent='Original payoff after premium '+sg(original(y)*100,2)+' pips. Additional hedge '+sg(unit*(y-hedgePrice)*100,2)+' pips. Result '+sg(withH(y)*100,2)+' pips.'
+ $('pkLabel').textContent=mode==='none'?'One long USD spot position':'Original without extra hedge'
+ const strikes=legs.map(l=>l.k),span=Math.max(2,a/100,Math.min(5,s*v/100*sqrt(t))),lo=Math.max(.01,Math.min(s,y,...strikes)-span),hi=Math.max(s,y,...strikes)+span
+ let pts=Array.from({length:181},(_,i)=>lo+(hi-lo)*i/180).concat(strikes,[s,y]).sort((a,b)=>a-b).map(w=>[w,100*withH(w),100*(mode==='none'?w-s:original(w))])
+ graph('pkgFig',pts,'Expiry spot','P&L · pips',s,[y,100*withH(y)])
+ $('outSlide').value=y;$('outVal').textContent=dec(y,3)
+})
+const packageClock=clock($('pkgDates'),'pkgTime',['Valuation','Expiry'],[0,720],(t,i,ok)=>{if(!ok)return invalidGap(...t);pkD=(t[1]-t[0])/day;pack.update()})
+$('pkg').onchange=pack.update;$('pkMode').onchange=pack.update;$('pkH').oninput=pack.update
+$('pkgReset').onclick=()=>{$('pkMode').value='none';$('pkH').value=-1;pack.set({});packageClock.set([epoch,epoch+30*day])}
+$('outSlide').oninput=()=>{$('pkz').value=$('outSlide').value;pack.update()}
+$('matchV').onclick=()=>{pack.set({...x,z:x.s});packageClock.set(vanillaClock.get())}
+for(let id of ['ns','nk','smF','crs','crk','vars','level','begin','finish','pks','pkk','pkz'])pipControls(id)
+for(let id of ['s','k','outSlide'])onePipSlider(id)
+const calc=(title,line)=>'<div class="calc"><code>'+title+'</code><p>'+line+'</p></div>'
+function glossary(arr){return arr.map(([a,b])=>'<div><b>'+a+'</b><p>'+b+'</p></div>').join('')}
+const dictionary=[
+['ATM • at the money','A central strike. It can be set by spot, the forward, or a delta convention. Check which one.'],
+['ITM / OTM','In the money means positive exercise value at this spot. An out-of-the-money option has zero immediate exercise value but can retain time value.'],
+['Intrinsic value','For a USD call take the positive part of spot less strike. For a USD put reverse it. At expiry this is the payoff.'],
+['Time value','Option value beyond immediate exercise value. FX rates and European exercise can make this simple difference negative. Forward-based comparisons allow for carry.'],
+['Premium','The amount paid for a right. The seller receives it and assumes an obligation. Check settlement currency and premium date.'],
+['Notional','USD principal on which payoff is calculated. It differs from both premium paid and current delta-equivalent exposure.'],
+['Tenor / expiry cut','Tenor is a period like 1W. The cut is the exact option exercise deadline. A cut before an event excludes the release.'],
+['Exercise and settlement','European exercise takes place at expiry. Delivery or cash settlement can occur later. Verify currency, timing and fixing.'],
+['Bid, offer and mid','You usually buy at the offer and sell at the bid. The mid is a reference and may be impossible to trade.'],
+['Forward points','Forward rate less spot, often displayed on a scaled basis. Check the quote scale. A forward below spot may reflect the funding differential.'],
+['Carry','Financing earned or paid on an exposure over time. A real spot hedge requires funding and roll. The simple spot scenarios omit them.'],
+['Fixing','A published reference used to settle or mark a contract. An event time and a fixing time are distinct.'],
+['Smile and skew','Smile describes IV across strikes. Skew is the tilt toward one wing. RR and BF summarise selected slices of the shape.'],
+['Vol point and bp','IV from 8% to 9% rises one vol point. A yield from 2.00% to 2.01% rises one basis point. Neither unit is a spot pip.'],
+['Gamma scalping','Repeated delta hedging around an option position. Long gamma can generate rebalancing gains, but theta, execution costs and jumps affect the net outcome.'],
+['Vanna','Change in delta when volatility changes. A hedge can need adjustment even when spot is unchanged.'],
+['Volga / vomma','Change in vega as volatility changes. A large IV shock rarely has exactly the effect of the starting vega multiplied by the shock.'],
+['Risk-neutral pricing','A valuation framework that uses discounting and market prices. Model probabilities need not match real-world frequencies.'],
+['OIS','A swap exchanging a fixed rate against compounded overnight rates. TONA is a yen overnight reference. SOFR is a US dollar reference.'],
+['Bond roll-down','Price change as a bond gets shorter on an unchanged yield curve. Actual P&L also reflects yields moving, financing and coupon cash.'],
+['DV01','Approximate cash lost by a long bond for a one-basis-point yield rise, conventionally shown as a positive risk amount.'],
+['Clean / dirty price','Clean excludes accrued interest. Dirty includes it. Here settlement is on a coupon date so accrued interest is zero.'],
+['Basis risk','Residual mismatch between the price being hedged and the instrument used, for example different maturities, fixings, or underlying assets.']]
+$('lookup').oninput=()=>{let q=$('lookup').value.toLowerCase().trim();$('dictionary').innerHTML=glossary(dictionary.filter(t=>t.join(' ').toLowerCase().includes(q)))||'Try a shorter search.'};$('lookup').oninput()
+function explain(){
+ const {s,k,v,j,u,d,m,b}=x,y=model(x),T=d/365,vol=v/100,r=j/100,q=u/100,A=exp(-q*T),B=exp(-r*T),a=(ln(y.F/k)+.5*vol*vol*T)/(vol*sqrt(T)),c=a-vol*sqrt(T),F=y.F
+ const pay=100*Math.max(b*(s-k),0),pip=m*1e4
+ $('fName').textContent='USD '+dec(m,2)+'m '+(b>0?'call':'put')+' • '+dec(s,3)+' spot / '+dec(k,3)+' strike'
+ $('fCash').innerHTML=calc('01   JPY per pip = USD notional × 0.01','USD '+dec(m*1e6,0)+' × 0.01 = ¥'+dec(pip,0)+' per pip on full spot. With options, first scale by delta for a small move.')+calc('02   Premium in pips = price in yen per dollar × 100',dec(y.p,5)+' × 100 = '+dec(y.p*100,3)+' pips. Multiply by ¥'+dec(pip,0)+' for ¥'+dec(y.p*m*1e6,0)+' total. Immediate exercise value is '+dec(pay,2)+' pips.')+calc('03   Spot equivalent = delta × USD principal',sg(y.delta,4)+' × '+dec(m,2)+'m = '+sg(y.delta*m,4)+'m USD. An opposite spot trade of that size initially offsets the small-move sensitivity.')
+ $('fGreek').innerHTML=glossary([
+ ['Delta • slope','If USDJPY rises 10 pips, estimated first-order option P&L is '+sg(y.delta*10,2)+' pips. A 0.25 delta means about 2.5 pips on that move.'],
+ ['Gamma • change in slope','After +10 pips, delta changes by about '+sg(y.gamma*.1,4)+'. Long gamma means the slope becomes more positive as spot rises.'],
+ ['Vega • price of uncertainty','If IV rises from '+dec(v,2)+' to '+dec(v+1,2)+'%, first-order P&L is '+sg(100*y.vega,2)+' pips. This is a one-point change.'],
+ ['Theta • clock','At the current rate one day passing contributes '+sg(y.theta*100,2)+' pips. Moving dates directly reprices the option. The final day can differ sharply.'],
+ ['JPY rho • yen funding','If JPY rates rise 25 bp, estimated change is '+sg(25*y.jpy,2)+' pips. Higher yen rates raise the model forward, other inputs held fixed.'],
+ ['USD rho • dollar funding','If USD rates rise 25 bp, estimated change is '+sg(25*y.usd,2)+' pips. Higher USD rates lower the model forward.']])
+ let estimate=100*(.1*y.delta+.005*y.gamma+y.vega+y.theta*Math.min(d,1))
+ let actual=100*(model({...x,s:s+.1,v:v+1,d:Math.max(0,d-1)}).p-y.p)
+ $('approx').textContent='Worked shock of +10 pips, +1 vol point and one day passing (or the remaining time if shorter). Delta × 0.10 + ½ gamma × 0.10² + vega + scaled theta gives '+sg(estimate,2)+' pips after conversion. Full repricing gives '+sg(actual,2)+' pips.'
+ $('symbols').innerHTML=glossary([['S and K','Spot '+dec(s,3)+' and strike '+dec(k,3)+', in yen per dollar.'],['T and √T',dec(d,4)+' calendar days ÷ 365 = '+dec(T,6)+' years. Square root of time is '+dec(sqrt(T),5)+'.'],['σ • sigma','IV in decimal form. '+dec(v,3)+'% ÷ 100 = '+dec(vol,5)+'.'],['r and q','JPY rate r = '+dec(r,5)+'. USD rate q = '+dec(q,5)+'. Both are continuous annual rates.'],['ln and exp','ln is the natural logarithm. exp reverses it. Each converts between a compound rate and a growth factor.'],['N and φ','N is cumulative area under a standard normal curve. φ is the curve’s height. They enter the probability weights and sensitivities.']])
+ let call=model({...x,b:1}).p,put=model({...x,b:-1}).p
+ $('fGK').innerHTML=calc('A = exp(−qT)   •   B = exp(−rT)   •   F = S × A / B','USD discount factor A = '+dec(A,6)+'. JPY factor B = '+dec(B,6)+'. Forward = '+dec(F,5)+'. Each factor is today’s value of one future currency unit.')+
+ calc('d₁ = [ln(F/K) + σ²T/2] / (σ√T)   •   d₂ = d₁ − σ√T','Standardise the distance to the strike using the volatility scale. d₁ = '+dec(a,4)+' and d₂ = '+dec(c,4)+'. N(d₁) = '+dec(N(a),5)+', N(d₂) = '+dec(N(c),5)+'.')+
+ calc('Call = S A N(d₁) − K B N(d₂)','The two weighted cash flows are '+dec(s*A*N(a),5)+' minus '+dec(k*B*N(c),5)+' = '+dec(call,5)+' yen per dollar.')+
+ calc('Put = K B N(−d₂) − S A N(−d₁)','Put price = '+dec(put,5)+'. Check call minus put = '+sg(call-put,5)+', equal to S A − K B = '+sg(s*A-k*B,5)+'.')
+ $('fEquations').innerHTML=calc('η = +1 call or −1 put   •   Δ = η A N(η d₁)','The purchased '+(b>0?'call':'put')+' currently has delta '+sg(y.delta,5)+'.')+calc('Γ = A φ(d₁) / (S σ √T)','Gamma = '+dec(y.gamma,6)+' delta per one yen. Use 0.01 for one pip in the spot change.')+calc('Vega = S A φ(d₁) √T / 100','Dividing by 100 converts a full decimal change to a single vol point. The result is '+dec(y.vega,6)+' yen per USD.')+calc('Θ = [−S A φ(d₁) σ / (2√T) + η q S A N(η d₁) − η r K B N(η d₂)] / 365','The first part is the time effect from uncertainty. The other two reflect currency rates. Per day = '+sg(y.theta,6)+' yen per USD.')+calc('JPY rho = η K T B N(η d₂) / 100   •   USD rho = −η S T A N(η d₁) / 100','In yen per USD for a 100 bp rise, JPY rho is '+sg(y.jpy,5)+' and USD rho is '+sg(y.usd,5)+'.')
+ $('fDay').textContent='If the current IV input were 1W ATM, '+dec(s,3)+' × '+dec(v,3)+' ÷ √252 gives ±'+dec(s*v/sqrt(252),1)+' pips.'
+}
+function couponWalk(c,y,n,m,d,v,dv,full){
+ let den=1+y/200,weights=0,rows=[],conv=0
+ for(let i=1;i<=2*n;i++){let t=i/2,cf=c/2+(i===2*n?100:0),pv=cf/den**i;weights+=t*pv;conv+=pv*i*(i+1)/(4*den*den)
+ rows.push([dec(t,1),dec(cf,4),dec(1/den**i,6),dec(pv,5),dec(t*pv,5)])}
+ let mac=weights/v,mod=mac/den,dy=d/10000,face=m*1e6
+ let info=calc('Price = sum of cash flow ÷ (1 + yield / 2)ⁱ','Yield as a decimal is '+dec(y/100,5)+'. Each half-year pays '+dec(c/2,3)+' per 100. Add principal of 100 in the final period. Discounted cash flows total '+dec(v,5)+'.')+
+ calc('Macaulay duration = Σ(time in years × present value) ÷ price',dec(weights,5)+' ÷ '+dec(v,5)+' = '+dec(mac,4)+' years. This is the present-value weighted average payment time. A zero coupon bond pays everything at maturity.')+
+ calc('Modified duration = Macaulay duration ÷ (1 + annual yield / 2)',dec(mac,4)+' ÷ '+dec(den,6)+' = '+dec(mod,4)+'. A 10 bp yield rise implies about '+sg(-mod*.1,3)+'% price change using the linear approximation.')+
+ calc('DV01 ≈ modified duration × market value × 0.0001','Market value = face × price / 100 = ¥'+dec(face*v/100,0)+'. Duration gives ¥'+dec(mod*face*v/1e6,2)+' per bp. Repricing down and up 1 bp and halving the price difference gives ¥'+dec(dv*face/100,2)+'.')+
+ calc('ΔP/P ≈ −modified duration × Δy + ½ × convexity × Δy²','Convexity = '+dec(conv/v,3)+' years². With Δy = '+sg(dy,6)+' the second-order estimate is ¥'+sg((-mod*dy+.5*conv/v*dy*dy)*face*v/100,0)+' versus exact ¥'+sg(full,0)+'. Convexity here sums each discounted payment times i(i+1) / [4(1+y/2)²], then divides by price.')
+ $('fBond').innerHTML=info;$('cashSteps').innerHTML=info
+ $('cashList').innerHTML=table(['Year','Cash / 100','Discount','PV','Time × PV'],rows)
+}
+window.moreMath=()=>{explain();vanHedge()};window.moreMath()
+
+window.calcReady=true;bonds.update()
+</script></body></html>
